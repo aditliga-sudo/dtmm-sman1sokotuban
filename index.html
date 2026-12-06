@@ -614,7 +614,7 @@ function renderNav() {
   $('#dt-side').innerHTML = `
     <a href="#/beranda" class="flex items-center gap-3 px-5 pt-6 pb-4 no-underline text-inherit">
       <div class="w-12 h-12 rounded-2xl g-brand grid place-items-center shadow-lg shadow-indigo-500/30">${logo}</div>
-      <div class="min-w-0"><div class="font-extrabold leading-tight text-slate-900">Double Track</div><div class="text-xs text-slate-500 truncate">${esc(s.nama_sekolah || 'SMAN 1 Soko Tuban')}</div></div>
+      <div class="min-w-0"><div class="font-extrabold leading-tight text-slate-900">Double Track Multimedia</div><div class="text-xs text-slate-500 truncate">${esc(s.nama_sekolah || 'SMAN 1 Soko Tuban')}</div></div>
     </a>
     ${adm ? `<div class="mx-4 mb-3 p-3 rounded-2xl g-soft flex items-center gap-3">${img3d(S.role === 'admin' ? 'teacher' : 'student', 'w-10 h-10')}<div class="min-w-0"><div class="text-sm font-bold truncate">${esc(S.user.nama)}</div><div class="text-[11px] font-semibold text-indigo-500">${S.role === 'admin' ? 'Administrator' : 'Peserta • ' + esc(unitName(S.user.unit_id))}</div></div></div>`
       : `<div class="px-4 mb-2"><div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-2">Menu</div></div>`}

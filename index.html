@@ -626,7 +626,7 @@ function renderNav() {
     </div>`;
   $('#dt-top').innerHTML = `
     <div class="w-10 h-10 rounded-xl g-brand grid place-items-center">${s.logo_url ? `<img src="${esc(s.logo_url)}" class="w-7 h-7 object-contain" alt="">` : img3d('cap', 'w-7 h-7')}</div>
-    <div class="flex-1 min-w-0"><div class="font-extrabold text-sm leading-tight">Double Track</div><div class="text-[11px] text-slate-500 truncate">${adm ? esc(S.user.nama) : esc(s.nama_sekolah || 'SMAN 1 Soko Tuban')}</div></div>
+    <div class="flex-1 min-w-0"><div class="font-extrabold text-sm leading-tight">Double Track Multimedia</div><div class="text-[11px] text-slate-500 truncate">${adm ? esc(S.user.nama) : esc(s.nama_sekolah || 'SMAN 1 Soko Tuban')}</div></div>
     ${adm ? `<button onclick="DT.logout()" class="ic-btn ic-del" title="Keluar"><i class="fa-solid fa-right-from-bracket"></i></button>`
       : `<a href="${S.role ? '#/admin/dashboard' : '#/login'}" class="ic-btn" title="Masuk"><i class="fa-solid ${S.role ? 'fa-gauge-high' : 'fa-user-lock'}"></i></a>`}`;
   const ids = adm ? ADM_BOTTOM : PUB_BOTTOM;

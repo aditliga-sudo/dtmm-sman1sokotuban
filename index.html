@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6366f1">
+<title>Double Track SMAN 1 Soko Tuban</title>
+<script>
+/* PWA: manifest.json sebagai Data URI di <head> */
+(function(){
+  var icon = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset=".55" stop-color="#a855f7"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(#g)"/><text x="256" y="320" font-family="Arial" font-weight="800" font-size="200" text-anchor="middle" fill="#fff">DT</text></svg>');
+  var manifest = {name:"Double Track SMAN 1 Soko Tuban",short_name:"Double Track",start_url:location.href.split('#')[0],scope:location.origin+"/",display:"standalone",background_color:"#ffffff",theme_color:"#6366f1",icons:[{src:icon,sizes:"512x512",type:"image/svg+xml",purpose:"any maskable"}]};
+  var l = document.createElement('link'); l.rel = 'manifest';
+  l.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest));
+  document.head.appendChild(l);
+  var a = document.createElement('link'); a.rel = 'apple-touch-icon'; a.href = icon; document.head.appendChild(a);
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  #dt-root{position:fixed;inset:0;z-index:999999;background:#fff;color:#0f172a;font-family:'Plus Jakarta Sans',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:hidden;-webkit-font-smoothing:antialiased}
+  #dt-root *{box-sizing:border-box}
+  .dt-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(circle at 15% 10%,#eef2ff 0,transparent 40%),radial-gradient(circle at 90% 20%,#fdf4ff 0,transparent 40%),radial-gradient(circle at 60% 95%,#fff7ed 0,transparent 45%),#fff}
+  .blob{position:absolute;border-radius:9999px;filter:blur(80px);opacity:.35;animation:blob 18s ease-in-out infinite}
+  @keyframes blob{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(40px,-30px) scale(1.08)}66%{transform:translate(-30px,25px) scale(.95)}}
+  .glass{background:rgba(255,255,255,.6);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);border:1px solid rgba(255,255,255,.75);box-shadow:0 10px 40px -12px rgba(79,70,229,.14),inset 0 1px 0 rgba(255,255,255,.8)}
+  .glass-strong{background:rgba(255,255,255,.88);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.9);box-shadow:0 30px 80px -20px rgba(15,23,42,.3)}
+  .g-brand{background:linear-gradient(135deg,#6366f1 0%,#a855f7 55%,#f97316 100%)}
+  .g-soft{background:linear-gradient(135deg,#eef2ff,#fdf4ff 55%,#fff7ed)}
+  .hero-mesh{background:radial-gradient(circle at 80% 30%,rgba(168,85,247,.18),transparent 45%),radial-gradient(circle at 20% 80%,rgba(99,102,241,.15),transparent 45%),radial-gradient(circle at 95% 95%,rgba(249,115,22,.15),transparent 40%)}
+  .grad-text{background:linear-gradient(90deg,#4f46e5,#9333ea 55%,#f97316);-webkit-background-clip:text;background-clip:text;color:transparent}
+  /* Layout responsif */
+  #dt-side{position:fixed;left:14px;top:14px;bottom:14px;width:270px;border-radius:28px;display:flex;flex-direction:column;z-index:20}
+  #dt-main{position:absolute;top:0;right:0;bottom:0;left:298px;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth}
+  #dt-page{max-width:1240px;margin:0 auto;padding:28px 28px 48px}
+  #dt-top{display:none}
+  #dt-bottom{display:none}
+  @media (max-width:1023px){
+    #dt-side{display:none}
+    #dt-main{left:0}
+    #dt-page{padding:84px 14px 130px}
+    #dt-top{display:flex;position:fixed;top:10px;left:10px;right:10px;height:58px;border-radius:20px;align-items:center;gap:10px;padding:0 10px 0 12px;z-index:20}
+    #dt-bottom{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));height:68px;border-radius:24px;z-index:20;justify-content:space-around;align-items:center;padding:0 6px}
+  }
+  .nav-item{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:16px;font-size:14px;font-weight:600;color:#475569;transition:all .25s;text-decoration:none}
+  .nav-item:hover{background:rgba(255,255,255,.9);color:#4f46e5;transform:translateX(3px)}
+  .nav-ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;color:#6366f1;transition:all .25s;flex-shrink:0}
+  .nav-item.active{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;box-shadow:0 10px 24px -8px rgba(99,102,241,.6)}
+  .nav-item.active .nav-ic{background:rgba(255,255,255,.22);color:#fff}
+  .bn-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10.5px;font-weight:700;color:#64748b;text-decoration:none;height:56px;border-radius:18px;transition:all .25s;background:none;border:0;cursor:pointer}
+  .bn-item i{font-size:18px}
+  .bn-item.active{color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);box-shadow:0 8px 20px -6px rgba(99,102,241,.6);transform:translateY(-6px)}
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:16px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7 60%,#ec4899);box-shadow:0 12px 28px -10px rgba(99,102,241,.7);transition:all .25s;border:0;cursor:pointer;text-decoration:none}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -10px rgba(99,102,241,.75)}
+  .btn-primary:disabled{opacity:.6;cursor:wait;transform:none}
+  .btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:16px;font-weight:700;font-size:14px;color:#334155;background:rgba(255,255,255,.85);border:1px solid #e2e8f0;transition:all .25s;cursor:pointer;text-decoration:none}
+  .btn-ghost:hover{border-color:#a5b4fc;color:#4f46e5;transform:translateY(-2px)}
+  .btn-danger{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:16px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,#f43f5e,#e11d48);border:0;cursor:pointer}
+  .btn-sm{padding:8px 14px;font-size:13px;border-radius:12px}
+  .inp{width:100%;border-radius:14px;border:1px solid #e2e8f0;background:rgba(255,255,255,.9);padding:11px 14px;font-size:14px;color:#0f172a;transition:all .2s;font-family:inherit}
+  .inp:focus{outline:none;border-color:#818cf8;box-shadow:0 0 0 4px rgba(129,140,248,.18)}
+  .lbl{display:block;font-size:12.5px;font-weight:700;color:#475569;margin-bottom:6px}
+  .chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;text-transform:capitalize;white-space:nowrap}
+  .chip-indigo{background:#eef2ff;color:#4f46e5}.chip-amber{background:#fffbeb;color:#b45309}.chip-rose{background:#fff1f2;color:#e11d48}.chip-emerald{background:#ecfdf5;color:#047857}.chip-slate{background:#f1f5f9;color:#475569}.chip-sky{background:#f0f9ff;color:#0369a1}
+  .ic-btn{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:#eef2ff;color:#4f46e5;border:0;cursor:pointer;transition:all .2s}
+  .ic-btn:hover{background:#6366f1;color:#fff}
+  .ic-del{background:#fff1f2;color:#e11d48}.ic-del:hover{background:#e11d48;color:#fff}
+  .x-btn{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#f1f5f9;color:#475569;border:0;cursor:pointer}
+  .x-btn:hover{background:#e2e8f0}
+  .seg{padding:10px;border-radius:14px;font-weight:700;font-size:13px;color:#64748b;border:0;background:none;cursor:pointer;transition:all .2s}
+  .seg-on{background:#fff;color:#4f46e5;box-shadow:0 4px 14px -4px rgba(15,23,42,.15)}
+  .uchip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;font-size:13px;font-weight:700;color:#475569;background:rgba(255,255,255,.85);border:1px solid #e2e8f0;white-space:nowrap;cursor:pointer;transition:all .2s}
+  .uchip:hover{border-color:#a5b4fc}
+  .uchip-on{background:linear-gradient(135deg,#6366f1,#a855f7);color:#fff;border-color:transparent}
+  .no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
+  .float{animation:float 5s ease-in-out infinite}
+  .float-slow{animation:float 7s ease-in-out infinite}
+  .float-delay{animation:float 6s ease-in-out 1.5s infinite}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(2deg)}}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+  .reveal.show{opacity:1;transform:none}
+  .tilt{transition:transform .25s ease,box-shadow .25s;will-change:transform}
+  .tilt:hover{box-shadow:0 30px 60px -20px rgba(99,102,241,.35)}
+  .anim-pop{animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
+  @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+  .bar{width:42%;max-width:22px;min-height:4px;border-radius:8px 8px 4px 4px;transform-origin:bottom;animation:grow 1s cubic-bezier(.2,.8,.2,1) both}
+  .bar-in{background:linear-gradient(180deg,#818cf8,#6366f1)}
+  .bar-out{background:linear-gradient(180deg,#fdba74,#f97316)}
+  @keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .bmc-grid{display:grid;gap:12px;grid-template-columns:repeat(10,minmax(0,1fr));grid-template-areas:"kp kp ka ka vp vp cr cr cs cs" "kp kp kr kr vp vp ch ch cs cs" "co co co co co rs rs rs rs rs"}
+  .bmc-cell{border-radius:22px;padding:16px;min-height:150px}
+  .bmc-ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#6366f1,#a855f7);flex-shrink:0}
+  @media (max-width:900px){.bmc-grid{grid-template-columns:1fr;grid-template-areas:"vp" "cs" "ch" "cr" "rs" "kr" "ka" "kp" "co"}}
+  #dt-toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:1000005;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+  .toast{display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:16px;background:rgba(15,23,42,.92);color:#fff;font-size:14px;font-weight:600;box-shadow:0 20px 40px -12px rgba(15,23,42,.5);transition:all .4s;animation:pop .35s}
+  .toast i{color:#4ade80}.toast-err{background:rgba(225,29,72,.95)}.toast-err i{color:#fff}
+  .spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+  .preview-pill{position:fixed;right:16px;bottom:16px;z-index:1000002;display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;font-size:12px;font-weight:800;box-shadow:0 14px 30px -10px rgba(249,115,22,.7)}
+  @media (max-width:1023px){.preview-pill{top:76px;bottom:auto;right:50%;transform:translateX(50%);padding:6px 12px;font-size:11px}}
+  .pulse-dot{width:8px;height:8px;border-radius:99px;background:#fff;animation:pulse 1.4s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .whitespace-pre-line{white-space:pre-line}
+  .dt-ov{position:fixed;inset:0;z-index:1000001;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  @media (max-width:639px){.dt-ov{align-items:flex-end;padding:0}}
+</style>
+</head>
+<body>
+<div id="dt-root">
+  <div class="dt-bg">
+    <div class="blob" style="width:420px;height:420px;background:#a5b4fc;left:-120px;top:-100px"></div>
+    <div class="blob" style="width:380px;height:380px;background:#f0abfc;right:-120px;top:20%;animation-delay:-6s"></div>
+    <div class="blob" style="width:360px;height:360px;background:#fdba74;left:35%;bottom:-160px;animation-delay:-12s"></div>
+  </div>
+  <aside id="dt-side" class="glass"></aside>
+  <header id="dt-top" class="glass"></header>
+  <main id="dt-main"><div id="dt-page"><div style="min-height:70vh;display:grid;place-items:center"><i class="fa-solid fa-circle-notch spin" style="font-size:32px;color:#6366f1"></i></div></div></main>
+  <nav id="dt-bottom" class="glass"></nav>
+  <div id="dt-modal"></div>
+  <div id="dt-toast"></div>
+  <div id="dt-preview"></div>
+</div>
+
+<script type="module">
+// ================================================================
+// KONFIGURASI APLIKASI
+const IS_PREVIEW = false; // Ubah menjadi false SAAT DEPLOY agar mode preview & data dummy hilang dan terhubung 100% ke Supabase
+const SUPABASE_URL = "https://iwntzgyjvharysiojplz.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_7WbHrCbrxgEmciwRL0nGtg_v6ynuvqS";
+// import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+// ================================================================
+
+let sb = null;
+document.documentElement.style.overflow = 'hidden';
+
+// ---------- Aset karakter 3D (Microsoft Fluent 3D Emoji via jsDelivr) ----------
+const FX = 'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/';
+const I3D = {
+  robot: FX + 'Robot/3D/robot_3d.png',
+  student: FX + 'Student/Default/3D/student_3d_default.png',
+  teacher: FX + 'Teacher/Default/3D/teacher_3d_default.png',
+  rocket: FX + 'Rocket/3D/rocket_3d.png',
+  bags: FX + 'Shopping%20bags/3D/shopping_bags_3d.png',
+  camera: FX + 'Camera%20with%20flash/3D/camera_with_flash_3d.png',
+  frame: FX + 'Framed%20picture/3D/framed_picture_3d.png',
+  movie: FX + 'Movie%20camera/3D/movie_camera_3d.png',
+  money: FX + 'Money%20bag/3D/money_bag_3d.png',
+  chart: FX + 'Chart%20increasing/3D/chart_increasing_3d.png',
+  bulb: FX + 'Light%20bulb/3D/light_bulb_3d.png',
+  handshake: FX + 'Handshake/Default/3D/handshake_3d_default.png',
+  phone: FX + 'Mobile%20phone/3D/mobile_phone_3d.png',
+  box: FX + 'Card%20file%20box/3D/card_file_box_3d.png',
+  package: FX + 'Package/3D/package_3d.png',
+  cap: FX + 'Graduation%20cap/3D/graduation_cap_3d.png',
+  cake: FX + 'Shortcake/3D/shortcake_3d.png',
+  palette: FX + 'Artist%20palette/3D/artist_palette_3d.png',
+  key: FX + 'Key/3D/key_3d.png',
+  school: FX + 'School/3D/school_3d.png',
+  think: FX + 'Thinking%20face/3D/thinking_face_3d.png',
+  bell: FX + 'Bell/3D/bell_3d.png',
+  gear: FX + 'Gear/3D/gear_3d.png',
+  people: FX + 'People%20hugging/3D/people_hugging_3d.png',
+  party: FX + 'Party%20popper/3D/party_popper_3d.png',
+};
+const img3d = (k, cls = '') => `<img src="${I3D[k] || I3D.robot}" alt="" class="${cls}" loading="lazy" draggable="false" onerror="if(this.dataset.f){this.onerror=null;this.style.visibility='hidden'}else{this.dataset.f=1;this.src='${I3D.robot}'}">`;
+
+// ---------- Utilitas ----------
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rp = n => 'Rp ' + Number(n || 0).toLocaleString('id-ID');
+const num = n => Number(n || 0).toLocaleString('id-ID');
+const tgl = d => d ? new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '-';
+const today = () => new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+const errMsg = e => (e && (e.message || e.error_description || e.msg)) || String(e);
+const normWA = n => { let d = String(n || '').replace(/\D/g, ''); if (d.startsWith('0')) d = '62' + d.slice(1); return d; };
+const ytId = u => { const m = String(u || '').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ''; };
+function slideEmbed(u) {
+  u = String(u || '').trim(); if (!u) return '';
+  if (u.includes('docs.google.com/presentation')) {
+    if (/\/embed/.test(u)) return u;
+    if (/\/d\/e\//.test(u)) return u.replace(/\/pub(\?.*)?$/, '/embed$1');
+    return u.replace(/\/(edit|view|preview|present)([?#].*)?$/, '').replace(/\/$/, '') + '/embed?start=false&loop=false';
+  }
+  if (u.includes('canva.com/design')) return u.split('?')[0].replace(/\/(edit|view|watch)$/, '') + '/view?embed';
+  if (u.includes('drive.google.com/file')) return u.replace(/\/(view|edit)([?#].*)?$/, '/preview');
+  return u;
+}
+const mapSrc = v => { v = String(v || ''); const m = v.match(/src=["']([^"']+)["']/); return m ? m[1] : (v.startsWith('http') ? v : ''); };
+
+// ---------- DATA DUMMY (HANYA ADA SAAT IS_PREVIEW = true) ----------
+const MEM = IS_PREVIEW ? {
+  pengaturan: [{ id: 1, nama_sekolah: 'SMAN 1 Soko Tuban', deskripsi_program: 'Program Double Track membekali siswa SMA dengan keterampilan vokasi dan jiwa wirausaha, sehingga lulusan siap melanjutkan kuliah, bekerja, maupun membuka usaha sendiri.', alamat: 'Kec. Soko, Kab. Tuban, Jawa Timur (contoh)', telp: '(0356) 000000', email: 'contoh@sekolah.sch.id', whatsapp: '6280000000000', instagram: 'https://instagram.com/', tiktok: '', youtube: 'https://youtube.com/', facebook: '', maps_embed: '', logo_url: '' }],
+  unit_usaha: [
+    { id: 1, nama: 'Dapur Soko', bidang: 'Tata Boga', deskripsi: 'Unit usaha kuliner siswa yang memproduksi kue dan camilan sehat untuk warga sekolah dan masyarakat.', visi_misi: 'Visi: Menjadi usaha kuliner siswa yang dipercaya.\nMisi: Produk higienis, harga terjangkau, layanan ramah.', logo_url: I3D.cake, cover_url: '', ppt_url: '', aktif: true },
+    { id: 2, nama: 'Soko Kreatif', bidang: 'Multimedia', deskripsi: 'Layanan desain grafis, foto, dan video untuk UMKM dan kegiatan sekolah.', visi_misi: 'Visi: Studio kreatif pelajar terbaik di Tuban.', logo_url: I3D.palette, cover_url: '', ppt_url: '', aktif: true },
+  ],
+  peserta: [{ id: 1, username: 'siswa', password_hash: 'siswa123', nama: 'Siswa Contoh', kelas: 'XI-1', unit_id: 1, aktif: true }],
+  produk: [
+    { id: 1, unit_id: 1, nama: 'Brownies Kukus', jenis: 'produk', kategori: 'Kue', deskripsi: 'Brownies kukus lembut dengan topping keju.', harga: 35000, satuan: 'kotak', stok: 20, foto_url: I3D.cake, unggulan: true },
+    { id: 2, unit_id: 2, nama: 'Jasa Desain Poster', jenis: 'jasa', kategori: 'Desain', deskripsi: 'Desain poster promosi siap cetak, revisi 2x.', harga: 50000, satuan: 'desain', stok: null, foto_url: I3D.frame, unggulan: true },
+  ],
+  galeri: [
+    { id: 1, unit_id: 1, tipe: 'foto', judul: 'Produksi Brownies', gambar_url: I3D.cake, keterangan: 'Proses produksi di dapur sekolah.' },
+    { id: 2, unit_id: 2, tipe: 'poster', judul: 'Poster Promo Desain', gambar_url: I3D.frame, keterangan: '' },
+  ],
+  video: [
+    { id: 1, unit_id: 1, tipe: 'promosi', judul: 'Promo Brownies Dapur Soko', youtube_url: '', deskripsi: 'Isi link YouTube di panel admin.' },
+    { id: 2, unit_id: 2, tipe: 'profil', judul: 'Profil Soko Kreatif', youtube_url: '', deskripsi: '' },
+  ],
+  transaksi: [
+    { id: 1, unit_id: 1, produk_id: 1, tanggal: daysAgo(6), jenis: 'pemasukan', keterangan: 'Penjualan brownies', qty: 10, harga_satuan: 35000, total: 350000, dicatat_oleh: 'Admin' },
+    { id: 2, unit_id: 1, produk_id: null, tanggal: daysAgo(35), jenis: 'pengeluaran', keterangan: 'Belanja bahan baku', qty: 1, harga_satuan: 150000, total: 150000, dicatat_oleh: 'Admin' },
+  ],
+  pesanan: [{ id: 1, unit_id: 1, produk_id: 1, nama: 'Pembeli Contoh', no_wa: '080000000000', alamat: 'Soko', qty: 2, catatan: 'Ambil di sekolah', status: 'baru', created_at: new Date().toISOString() }],
+  bmc: [{ id: 1, unit_id: 1, key_partners: 'Pemasok bahan kue lokal\nToko roti mitra DUDI', key_activities: 'Produksi harian\nPromosi media sosial', key_resources: 'Dapur sekolah\nSiswa terampil', value_propositions: 'Kue lezat, higienis, harga pelajar', customer_relationships: 'Layanan ramah via WhatsApp', channels: 'Kantin sekolah\nInstagram & WhatsApp', customer_segments: 'Siswa, guru, warga sekitar', cost_structure: 'Bahan baku, kemasan, gas', revenue_streams: 'Penjualan langsung & pesanan' }],
+  mitra_dudi: [{ id: 1, unit_id: 1, nama: 'Toko Roti Contoh', bidang: 'Kuliner', alamat: 'Tuban', kontak: '-', bentuk_kerjasama: 'Pendampingan produksi & pemasaran', mou_mulai: '2026-01-01', mou_selesai: '2027-12-31', logo_url: I3D.handshake }],
+} : null;
+
+// ---------- State & cache ----------
+const S = { role: null, user: null, token: null, mode: 'public', route: 'beranda', unit: 'all', jenis: 'all', vtab: 'promosi', ltab: 'admin', bmcUnit: null, ostat: 'all', installEvt: null, _yes: null };
+const C = { pengaturan: [], unit_usaha: [], produk: [], galeri: [], video: [], transaksi: [], bmc: [], mitra_dudi: [], pesanan: [], peserta: [] };
+const PUBLIC_TABLES = ['pengaturan', 'unit_usaha', 'produk', 'galeri', 'video', 'transaksi', 'bmc', 'mitra_dudi'];
+
+// ---------- Lapisan data (Preview = memori lokal, Produksi = Supabase) ----------
+const API = {
+  async fetch(t) {
+    if (IS_PREVIEW) {
+      let rows = JSON.parse(JSON.stringify(MEM[t] || []));
+      if (t === 'pesanan' && S.role === 'peserta') rows = rows.filter(r => r.unit_id == S.user.unit_id);
+      return rows.sort((a, b) => b.id - a.id);
+    }
+    if (t === 'pesanan' && S.role === 'peserta') {
+      const { data, error } = await sb.rpc('peserta_pesanan', { p_token: S.token });
+      if (error) throw error; return data || [];
+    }
+    const { data, error } = await sb.from(t).select('*').order('id', { ascending: false });
+    if (error) throw error; return data || [];
+  },
+  async save(t, row) {
+    if (IS_PREVIEW) {
+      const arr = MEM[t];
+      if (row.id) { const i = arr.findIndex(x => x.id == row.id); if (i < 0) throw new Error('Data tidak ditemukan'); arr[i] = { ...arr[i], ...row }; return arr[i]; }
+      if (t === 'bmc' && arr.some(x => x.unit_id == row.unit_id)) throw new Error('BMC unit ini sudah ada');
+      if (t === 'peserta' && arr.some(x => x.username === row.username)) throw new Error('Username sudah dipakai');
+      const n = { ...row, id: Math.max(0, ...arr.map(x => x.id)) + 1, created_at: new Date().toISOString() };
+      arr.push(n); return n;
+    }
+    if (S.role === 'peserta') {
+      const { data, error } = await sb.rpc('peserta_simpan', { p_token: S.token, p_tabel: t, p_data: row });
+      if (error) throw error; return data;
+    }
+    const { id, ...rest } = row;
+    const r = id ? await sb.from(t).update(rest).eq('id', id).select().single() : await sb.from(t).insert(rest).select().single();
+    if (r.error) throw r.error; return r.data;
+  },
+  async del(t, id) {
+    if (IS_PREVIEW) { MEM[t] = MEM[t].filter(x => x.id != id); return; }
+    if (S.role === 'peserta') {
+      const { error } = await sb.rpc('peserta_hapus', { p_token: S.token, p_tabel: t, p_id: id });
+      if (error) throw error; return;
+    }
+    const { error } = await sb.from(t).delete().eq('id', id);
+    if (error) throw error;
+  },
+  async order(row) {
+    if (IS_PREVIEW) { MEM.pesanan.push({ ...row, id: Math.max(0, ...MEM.pesanan.map(x => x.id)) + 1, created_at: new Date().toISOString() }); return; }
+    const { error } = await sb.from('pesanan').insert(row); // tanpa .select() karena publik tidak boleh membaca pesanan
+    if (error) throw error;
+  },
+  async upload(file) {
+    if (file.size > 5 * 1024 * 1024) throw new Error('Ukuran file maksimal 5 MB');
+    if (IS_PREVIEW) return await new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = no; r.readAsDataURL(file); });
+    const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const path = `${S.role === 'peserta' ? 'peserta/u' + S.user.unit_id : 'admin'}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await sb.storage.from('media').upload(path, file, { cacheControl: '3600', upsert: false, contentType: file.type });
+    if (error) throw error;
+    return sb.storage.from('media').getPublicUrl(path).data.publicUrl;
+  },
+  async loginAdmin(email, password) {
+    if (IS_PREVIEW) { S.role = 'admin'; S.user = { nama: 'Admin (Preview)', email }; return; }
+    const { data, error } = await sb.auth.signInWithPassword({ email: String(email).trim(), password });
+    if (error) throw new Error(error.message === 'Invalid login credentials' ? 'Email atau password salah' : error.message);
+    S.role = 'admin'; S.user = { nama: data.user.email, email: data.user.email };
+  },
+  async loginPeserta(username, password) {
+    if (IS_PREVIEW) {
+      const u = MEM.peserta.find(x => x.username.toLowerCase() === String(username).trim().toLowerCase() && x.password_hash === password && x.aktif !== false);
+      if (!u) throw new Error('Username atau password salah');
+      S.role = 'peserta'; S.token = 'preview'; S.user = { id: u.id, nama: u.nama, kelas: u.kelas, username: u.username, unit_id: u.unit_id }; return;
+    }
+    const { data, error } = await sb.rpc('login_peserta', { p_username: String(username).trim(), p_password: password });
+    if (error) throw new Error(error.message);
+    if (!data || !data.token) throw new Error('Login gagal');
+    S.role = 'peserta'; S.token = data.token; S.user = { id: data.id, nama: data.nama, kelas: data.kelas, username: data.username, unit_id: data.unit_id };
+    try { localStorage.setItem('dt_peserta', JSON.stringify({ token: S.token, user: S.user })); } catch (e) { }
+  },
+  async logout() {
+    if (!IS_PREVIEW) {
+      try {
+        if (S.role === 'admin') await sb.auth.signOut();
+        else if (S.role === 'peserta' && S.token) await sb.rpc('logout_peserta', { p_token: S.token });
+      } catch (e) { }
+    }
+    try { localStorage.removeItem('dt_peserta'); } catch (e) { }
+    S.role = null; S.user = null; S.token = null; C.pesanan = []; C.peserta = [];
+  },
+  async restore() {
+    if (IS_PREVIEW) return;
+    try {
+      const { data } = await sb.auth.getSession();
+      if (data && data.session) { S.role = 'admin'; S.user = { nama: data.session.user.email, email: data.session.user.email }; return; }
+    } catch (e) { }
+    try {
+      const s = JSON.parse(localStorage.getItem('dt_peserta') || 'null');
+      if (s && s.token) { S.role = 'peserta'; S.token = s.token; S.user = s.user; }
+    } catch (e) { }
+  }
+};
+
+async function reload(t) { try { C[t] = await API.fetch(t); } catch (e) { handleErr(e); } }
+async function loadPublic() {
+  await Promise.all(PUBLIC_TABLES.map(async t => { try { C[t] = await API.fetch(t); } catch (e) { console.warn(t, e); C[t] = []; } }));
+}
+async function loadPrivate() {
+  if (!S.role) return;
+  await reload('pesanan');
+  if (S.role === 'admin') await reload('peserta');
+}
+function handleErr(e) {
+  const m = errMsg(e);
+  if (/sesi tidak valid|sesi berakhir/i.test(m) && S.role === 'peserta') { API.logout().then(() => { toast('Sesi berakhir, silakan login ulang', 'err'); location.hash = '#/login'; }); return; }
+  toast(m, 'err');
+}
+
+// ---------- Helper data ----------
+const cfg = () => C.pengaturan[0] || {};
+const units = () => C.unit_usaha.filter(u => u.aktif !== false);
+const unitName = id => (C.unit_usaha.find(u => u.id == id) || {}).nama || '-';
+const prodName = id => (C.produk.find(p => p.id == id) || {}).nama || '';
+const uf = arr => S.unit === 'all' ? arr : arr.filter(r => r.unit_id == S.unit);
+function scope(t, arr) {
+  if (S.role !== 'peserta') return arr;
+  if (t === 'unit_usaha') return arr.filter(r => r.id == S.user.unit_id);
+  return arr.filter(r => r.unit_id == S.user.unit_id);
+}
+const newOrders = () => scope('pesanan', C.pesanan).filter(o => o.status === 'baru').length;
+const sum = (arr, k = 'total') => arr.reduce((a, r) => a + Number(r[k] || 0), 0);
+
+// ---------- Menu ----------
+const PUB = [
+  { id: 'beranda', l: 'Beranda', i: 'fa-house' },
+  { id: 'galeri', l: 'Foto Produk', i: 'fa-camera-retro' },
+  { id: 'poster', l: 'Poster', i: 'fa-image' },
+  { id: 'katalog', l: 'Katalog', i: 'fa-bag-shopping' },
+  { id: 'video', l: 'Video', i: 'fa-circle-play' },
+  { id: 'transaksi', l: 'Transaksi', i: 'fa-chart-line' },
+  { id: 'pitching', l: 'PPT Pitching', i: 'fa-person-chalkboard' },
+  { id: 'bmc', l: 'BMC', i: 'fa-table-cells-large' },
+  { id: 'mitra', l: 'Mitra DUDI', i: 'fa-handshake' },
+  { id: 'kontak', l: 'Kontak & Pesan', i: 'fa-paper-plane' },
+];
+const ADM = [
+  { id: 'dashboard', l: 'Dashboard', i: 'fa-gauge-high' },
+  { id: 'unit_usaha', l: 'Unit Usaha', i: 'fa-store', admin: 1 },
+  { id: 'produk', l: 'Katalog', i: 'fa-box-open' },
+  { id: 'galeri', l: 'Foto & Poster', i: 'fa-images' },
+  { id: 'video', l: 'Video', i: 'fa-film' },
+  { id: 'transaksi', l: 'Transaksi', i: 'fa-cash-register' },
+  { id: 'pesanan', l: 'Pesanan Masuk', i: 'fa-bell-concierge' },
+  { id: 'pitching', l: 'PPT Pitching', i: 'fa-person-chalkboard' },
+  { id: 'bmc', l: 'BMC', i: 'fa-table-cells-large' },
+  { id: 'mitra_dudi', l: 'Mitra DUDI', i: 'fa-handshake' },
+  { id: 'peserta', l: 'Akun Peserta', i: 'fa-users', admin: 1 },
+  { id: 'pengaturan', l: 'Pengaturan', i: 'fa-gear', admin: 1 },
+];
+const PUB_BOTTOM = ['beranda', 'katalog', 'video', 'kontak'];
+const ADM_BOTTOM = ['dashboard', 'produk', 'transaksi', 'pesanan'];
+const can = id => { const m = ADM.find(x => x.id === id); return !!m && (!m.admin || S.role === 'admin'); };
+
+// ---------- Definisi form ----------
+const U = { k: 'unit_id', l: 'Unit Usaha', t: 'unit', req: 1 };
+const TITLE = { unit_usaha: 'Unit Usaha', produk: 'Produk / Jasa', galeri: 'Foto / Poster', video: 'Video', transaksi: 'Transaksi', mitra_dudi: 'Mitra DUDI', peserta: 'Akun Peserta', pesanan: 'Pesanan' };
+const F = {
+  unit_usaha: [
+    { k: 'nama', l: 'Nama Unit Usaha', req: 1 }, { k: 'bidang', l: 'Bidang Keterampilan', req: 1, ph: 'Tata Boga / Multimedia / ...' },
+    { k: 'deskripsi', l: 'Deskripsi Usaha', t: 'textarea', w: 1 }, { k: 'visi_misi', l: 'Visi & Misi', t: 'textarea', w: 1 },
+    { k: 'logo_url', l: 'Logo', t: 'image' }, { k: 'cover_url', l: 'Foto Sampul', t: 'image' },
+    { k: 'ppt_url', l: 'Link PPT Pitching (Google Slides / Canva / PDF)', t: 'url', w: 1 }, { k: 'aktif', l: 'Tampilkan di situs publik', t: 'check', def: () => true },
+  ],
+  produk: [
+    U, { k: 'nama', l: 'Nama Produk / Jasa', req: 1 },
+    { k: 'jenis', l: 'Jenis', t: 'select', o: [['produk', 'Produk'], ['jasa', 'Jasa']] }, { k: 'kategori', l: 'Kategori', ph: 'Kue, Desain, Servis...' },
+    { k: 'harga', l: 'Harga (Rp)', t: 'number', req: 1 }, { k: 'satuan', l: 'Satuan', ph: 'pcs / kotak / jam' },
+    { k: 'stok', l: 'Stok (kosongkan untuk jasa)', t: 'number' }, { k: 'unggulan', l: 'Produk unggulan', t: 'check' },
+    { k: 'deskripsi', l: 'Deskripsi', t: 'textarea', w: 1 }, { k: 'foto_url', l: 'Foto Produk', t: 'image', w: 1 },
+  ],
+  galeri: [
+    U, { k: 'tipe', l: 'Tipe', t: 'select', o: [['foto', 'Foto Produk/Jasa'], ['poster', 'Poster']] },
+    { k: 'judul', l: 'Judul', req: 1, w: 1 }, { k: 'gambar_url', l: 'Gambar', t: 'image', req: 1, w: 1 }, { k: 'keterangan', l: 'Keterangan', t: 'textarea', w: 1 },
+  ],
+  video: [
+    U, { k: 'tipe', l: 'Tipe Video', t: 'select', o: [['promosi', 'Video Promosi'], ['profil', 'Video Profil']] },
+    { k: 'judul', l: 'Judul Video', req: 1, w: 1 }, { k: 'youtube_url', l: 'Link YouTube', t: 'url', req: 1, w: 1, ph: 'https://youtu.be/...' }, { k: 'deskripsi', l: 'Deskripsi', t: 'textarea', w: 1 },
+  ],
+  transaksi: [
+    U, { k: 'tanggal', l: 'Tanggal', t: 'date', req: 1, def: today },
+    { k: 'jenis', l: 'Jenis', t: 'select', o: [['pemasukan', 'Pemasukan (Penjualan)'], ['pengeluaran', 'Pengeluaran (Biaya)']] }, { k: 'produk_id', l: 'Produk (opsional)', t: 'produk' },
+    { k: 'keterangan', l: 'Keterangan', req: 1, w: 1 }, { k: 'qty', l: 'Jumlah', t: 'number', req: 1, def: () => 1 }, { k: 'harga_satuan', l: 'Harga Satuan (Rp)', t: 'number', req: 1 },
+  ],
+  mitra_dudi: [
+    U, { k: 'nama', l: 'Nama Mitra', req: 1 }, { k: 'bidang', l: 'Bidang Usaha' }, { k: 'kontak', l: 'Kontak' },
+    { k: 'alamat', l: 'Alamat', t: 'textarea', w: 1 }, { k: 'bentuk_kerjasama', l: 'Bentuk Kerja Sama', t: 'textarea', w: 1 },
+    { k: 'mou_mulai', l: 'MoU Mulai', t: 'date' }, { k: 'mou_selesai', l: 'MoU Selesai', t: 'date' }, { k: 'logo_url', l: 'Logo Mitra', t: 'image', w: 1 },
+  ],
+  peserta: [
+    { k: 'nama', l: 'Nama Lengkap', req: 1 }, { k: 'kelas', l: 'Kelas' }, { k: 'username', l: 'Username', req: 1 },
+    { k: 'password_hash', l: 'Password', t: 'password' }, U, { k: 'aktif', l: 'Akun aktif', t: 'check', def: () => true },
+  ],
+  pengaturan: [
+    { k: 'nama_sekolah', l: 'Nama Sekolah', req: 1 }, { k: 'whatsapp', l: 'Nomor WhatsApp Pemesanan', ph: '6281234567890' },
+    { k: 'deskripsi_program', l: 'Deskripsi Program Double Track (tampil di Beranda)', t: 'textarea', w: 1 },
+    { k: 'alamat', l: 'Alamat Sekolah', t: 'textarea', w: 1 }, { k: 'telp', l: 'Telepon' }, { k: 'email', l: 'Email', t: 'email' },
+    { k: 'instagram', l: 'Link Instagram', t: 'url' }, { k: 'tiktok', l: 'Link TikTok', t: 'url' }, { k: 'youtube', l: 'Link YouTube', t: 'url' }, { k: 'facebook', l: 'Link Facebook', t: 'url' },
+    { k: 'maps_embed', l: 'Link / Kode Embed Google Maps', t: 'textarea', w: 1 }, { k: 'logo_url', l: 'Logo Sekolah', t: 'image', w: 1 },
+  ],
+};
+const CARD = {
+  unit_usaha: r => ({ img: r.logo_url, icon: 'fa-store', title: r.nama, sub: r.bidang, badge: r.aktif !== false ? 'Aktif' : 'Nonaktif' }),
+  produk: r => ({ img: r.foto_url, icon: 'fa-box-open', title: r.nama, sub: `${rp(r.harga)} / ${r.satuan || 'item'}`, badge: r.jenis, meta: unitName(r.unit_id) }),
+  galeri: r => ({ img: r.gambar_url, icon: 'fa-image', title: r.judul || '(tanpa judul)', sub: r.keterangan || '', badge: r.tipe, meta: unitName(r.unit_id) }),
+  video: r => ({ img: ytId(r.youtube_url) ? `https://i.ytimg.com/vi/${ytId(r.youtube_url)}/mqdefault.jpg` : '', icon: 'fa-circle-play', title: r.judul, sub: r.youtube_url || 'Link belum diisi', badge: r.tipe, meta: unitName(r.unit_id) }),
+  transaksi: r => ({ icon: r.jenis === 'pengeluaran' ? 'fa-arrow-trend-down' : 'fa-arrow-trend-up', title: r.keterangan || prodName(r.produk_id) || 'Transaksi', sub: `${tgl(r.tanggal)} • ${rp(r.total)}`, badge: r.jenis, meta: unitName(r.unit_id) }),
+  mitra_dudi: r => ({ img: r.logo_url, icon: 'fa-handshake', title: r.nama, sub: r.bidang || '', meta: unitName(r.unit_id) }),
+  peserta: r => ({ icon: 'fa-user-graduate', title: r.nama, sub: `@${r.username}${r.kelas ? ' • ' + r.kelas : ''}`, badge: r.aktif !== false ? 'Aktif' : 'Nonaktif', meta: unitName(r.unit_id) }),
+};
+const BMC = [
+  ['key_partners', 'Key Partners', 'Mitra Utama', 'fa-handshake', 'kp'],
+  ['key_activities', 'Key Activities', 'Aktivitas Kunci', 'fa-gears', 'ka'],
+  ['key_resources', 'Key Resources', 'Sumber Daya Utama', 'fa-cubes', 'kr'],
+  ['value_propositions', 'Value Propositions', 'Proposisi Nilai', 'fa-gift', 'vp'],
+  ['customer_relationships', 'Customer Relationships', 'Hubungan Pelanggan', 'fa-heart', 'cr'],
+  ['channels', 'Channels', 'Saluran', 'fa-truck-fast', 'ch'],
+  ['customer_segments', 'Customer Segments', 'Segmen Pelanggan', 'fa-users', 'cs'],
+  ['cost_structure', 'Cost Structure', 'Struktur Biaya', 'fa-coins', 'co'],
+  ['revenue_streams', 'Revenue Streams', 'Arus Pendapatan', 'fa-sack-dollar', 'rs'],
+];
+const STATUS = { baru: ['Baru', 'chip-rose'], diproses: ['Diproses', 'chip-amber'], selesai: ['Selesai', 'chip-emerald'], batal: ['Batal', 'chip-slate'] };
+
+// ---------- Komponen UI ----------
+function toast(msg, type = 'ok') {
+  const t = document.createElement('div');
+  t.className = 'toast' + (type === 'err' ? ' toast-err' : '');
+  t.innerHTML = `<i class="fa-solid ${type === 'err' ? 'fa-circle-exclamation' : 'fa-circle-check'}"></i><span>${esc(msg)}</span>`;
+  $('#dt-toast').appendChild(t);
+  setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(-10px)'; }, 3200);
+  setTimeout(() => t.remove(), 3700);
+}
+function modal(html, size = 'max-w-2xl') {
+  $('#dt-modal').innerHTML = `<div class="dt-ov" onclick="if(event.target===this)DT.close()">
+    <div class="glass-strong w-full ${size} max-h-[92vh] overflow-y-auto rounded-t-[28px] sm:rounded-[28px] p-5 sm:p-7 anim-pop">${html}</div></div>`;
+}
+function ask(msg, fn) {
+  S._yes = fn;
+  modal(`<div class="text-center"><div class="float inline-block">${img3d('think', 'w-20 h-20')}</div>
+    <h3 class="text-lg font-extrabold mt-3">Yakin?</h3><p class="text-slate-500 text-sm mt-1">${msg}</p>
+    <div class="mt-6 flex gap-3 justify-center"><button class="btn-ghost" onclick="DT.close()">Batal</button><button class="btn-danger" onclick="DT.yes()"><i class="fa-solid fa-check"></i> Ya, lanjutkan</button></div></div>`, 'max-w-sm');
+}
+function busy(form, on) {
+  const b = form && form.querySelector('button:not([type=button])'); if (!b) return;
+  if (on) { b.dataset.html = b.innerHTML; b.disabled = true; b.innerHTML = '<i class="fa-solid fa-circle-notch spin"></i> Memproses...'; }
+  else if (b.dataset.html) { b.disabled = false; b.innerHTML = b.dataset.html; }
+}
+function head(title, sub, ic, extra = '') {
+  return `<section class="reveal relative overflow-hidden rounded-[2rem] glass p-6 md:p-8 mb-6">
+    <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full g-brand opacity-20 blur-3xl"></div>
+    <div class="relative flex items-center gap-4">
+      <div class="flex-1 min-w-0">
+        <h1 class="text-2xl md:text-[34px] font-extrabold tracking-tight leading-tight">${title}</h1>
+        <p class="text-slate-500 mt-1.5 text-sm md:text-base">${sub}</p>
+      </div>
+      <div class="float shrink-0">${img3d(ic, 'w-20 h-20 md:w-28 md:h-28 drop-shadow-xl')}</div>
+    </div>${extra}</section>`;
+}
+function empty(t = 'Belum ada data', s = 'Data akan tampil di sini setelah ditambahkan.') {
+  return `<div class="reveal glass rounded-[2rem] p-10 text-center"><div class="float inline-block">${img3d('box', 'w-28 h-28')}</div>
+    <h3 class="font-extrabold text-lg mt-4">${t}</h3><p class="text-slate-500 text-sm mt-1">${s}</p></div>`;
+}
+function unitChips() {
+  const us = units(); if (us.length < 2) return '';
+  return `<div class="relative mt-5 flex gap-2 overflow-x-auto no-scrollbar pb-1">${[{ id: 'all', nama: 'Semua Unit' }, ...us].map(u =>
+    `<button onclick="DT.setUnit('${u.id}')" class="uchip ${String(S.unit) === String(u.id) ? 'uchip-on' : ''}">${u.logo_url ? `<img src="${esc(u.logo_url)}" class="w-5 h-5 rounded-full object-cover" alt="">` : '<i class="fa-solid fa-layer-group"></i>'}${esc(u.nama)}</button>`).join('')}</div>`;
+}
+function stat(ic, label, val, sub = '') {
+  return `<div class="reveal tilt glass rounded-3xl p-5 flex items-center gap-4">
+    <div class="w-14 h-14 rounded-2xl g-soft grid place-items-center shrink-0">${img3d(ic, 'w-10 h-10')}</div>
+    <div class="min-w-0"><div class="text-xs font-semibold text-slate-500">${label}</div><div class="text-xl md:text-2xl font-extrabold truncate">${val}</div>${sub ? `<div class="text-[11px] text-slate-400">${sub}</div>` : ''}</div></div>`;
+}
+function monthly(tr) {
+  const now = new Date(), ms = [];
+  for (let i = 5; i >= 0; i--) { const d = new Date(now.getFullYear(), now.getMonth() - i, 1); ms.push({ k: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), l: d.toLocaleDateString('id-ID', { month: 'short' }), in: 0, out: 0 }); }
+  tr.forEach(t => { const m = ms.find(x => x.k === String(t.tanggal || '').slice(0, 7)); if (m) m[t.jenis === 'pengeluaran' ? 'out' : 'in'] += Number(t.total || 0); });
+  return ms;
+}
+function chart(tr) {
+  const ms = monthly(tr), max = Math.max(1, ...ms.flatMap(m => [m.in, m.out]));
+  return `<div class="flex items-end gap-2 md:gap-4 h-56">${ms.map(m => `<div class="flex-1 flex flex-col items-center gap-2 h-full">
+      <div class="flex-1 w-full flex items-end justify-center gap-1.5">
+        <div class="bar bar-in" style="height:${m.in / max * 100}%" title="Pemasukan ${rp(m.in)}"></div>
+        <div class="bar bar-out" style="height:${m.out / max * 100}%" title="Pengeluaran ${rp(m.out)}"></div>
+      </div><div class="text-xs font-bold text-slate-500">${m.l}</div></div>`).join('')}</div>
+    <div class="flex gap-5 justify-center mt-4 text-xs font-semibold text-slate-500">
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded bar-in"></span>Pemasukan</span>
+      <span class="flex items-center gap-2"><span class="w-3 h-3 rounded bar-out"></span>Pengeluaran</span></div>`;
+}
+function pptFrame(u) {
+  const src = slideEmbed(u);
+  return `<div class="mt-4 rounded-2xl overflow-hidden aspect-video bg-slate-100 border border-white"><iframe src="${esc(src)}" class="w-full h-full" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    <a href="${esc(u)}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-3 text-sm font-bold text-indigo-600 hover:underline"><i class="fa-solid fa-up-right-from-square"></i> Buka di tab baru</a>`;
+}
+function prodCard(p) {
+  const s = (p.nama + ' ' + (p.kategori || '') + ' ' + (p.deskripsi || '')).toLowerCase();
+  return `<div class="reveal tilt group glass rounded-3xl overflow-hidden flex flex-col" data-s="${esc(s)}">
+    <div class="relative aspect-[4/3] g-soft overflow-hidden">
+      ${p.foto_url ? `<img src="${esc(p.foto_url)}" alt="${esc(p.nama)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy">` : `<div class="w-full h-full grid place-items-center"><div class="float">${img3d('package', 'w-24')}</div></div>`}
+      <span class="absolute top-3 left-3 chip ${p.jenis === 'jasa' ? 'chip-amber' : 'chip-indigo'}">${p.jenis === 'jasa' ? 'Jasa' : 'Produk'}</span>
+      ${p.unggulan ? '<span class="absolute top-3 right-3 chip chip-rose"><i class="fa-solid fa-star"></i> Unggulan</span>' : ''}
+    </div>
+    <div class="p-5 flex-1 flex flex-col">
+      <div class="text-xs font-bold text-indigo-500">${esc(unitName(p.unit_id))}${p.kategori ? ' • ' + esc(p.kategori) : ''}</div>
+      <h3 class="font-extrabold text-lg mt-1">${esc(p.nama)}</h3>
+      <p class="text-sm text-slate-500 mt-1 line-clamp-2 flex-1">${esc(p.deskripsi || '')}</p>
+      <div class="mt-4 flex items-end justify-between gap-2">
+        <div><div class="text-xl font-extrabold grad-text">${rp(p.harga)}</div><div class="text-xs text-slate-400">per ${esc(p.satuan || 'item')}${p.stok != null && p.jenis !== 'jasa' ? ' • stok ' + p.stok : ''}</div></div>
+        <button onclick="DT.order(${p.id})" class="btn-primary btn-sm"><i class="fa-solid fa-cart-plus"></i> Pesan</button>
+      </div>
+    </div></div>`;
+}
+function orderForm(pid) {
+  const prods = C.produk.filter(p => units().some(u => u.id == p.unit_id));
+  if (!prods.length) return `<p class="text-sm text-slate-500">Belum ada produk/jasa yang bisa dipesan.</p>`;
+  return `<form onsubmit="DT.submitOrder(event)" class="space-y-3">
+    <div><label class="lbl">Produk / Jasa</label><select name="produk_id" required class="inp">${prods.map(p => `<option value="${p.id}" ${p.id == pid ? 'selected' : ''}>${esc(p.nama)} — ${rp(p.harga)} (${esc(unitName(p.unit_id))})</option>`).join('')}</select></div>
+    <div class="grid sm:grid-cols-2 gap-3">
+      <div><label class="lbl">Nama Lengkap</label><input name="nama" required class="inp" placeholder="Nama Anda"></div>
+      <div><label class="lbl">No. WhatsApp</label><input name="no_wa" required class="inp" inputmode="tel" placeholder="08xxxxxxxxxx"></div>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+      <div><label class="lbl">Jumlah</label><input name="qty" type="number" min="1" value="1" required class="inp"></div>
+      <div class="col-span-2"><label class="lbl">Alamat / Lokasi Ambil</label><input name="alamat" class="inp" placeholder="Alamat pengiriman"></div>
+    </div>
+    <div><label class="lbl">Catatan</label><textarea name="catatan" rows="2" class="inp" placeholder="Permintaan khusus (opsional)"></textarea></div>
+    <button class="btn-primary w-full justify-center py-3.5"><i class="fa-brands fa-whatsapp text-lg"></i> Kirim Pesanan</button>
+  </form>`;
+}
+function dataCard(t, r) {
+  const c = CARD[t](r);
+  const s = [c.title, c.sub, c.badge, c.meta].join(' ').toLowerCase();
+  return `<div class="reveal glass rounded-3xl p-4 flex gap-4 items-center" data-s="${esc(s)}">
+    <div class="w-16 h-16 rounded-2xl g-soft overflow-hidden grid place-items-center shrink-0">${c.img ? `<img src="${esc(c.img)}" class="w-full h-full object-cover" alt="">` : `<i class="fa-solid ${c.icon} text-2xl text-indigo-500"></i>`}</div>
+    <div class="min-w-0 flex-1"><h4 class="font-bold truncate">${esc(c.title)}</h4><div class="text-sm text-slate-500 truncate">${esc(c.sub || '')}</div>
+      <div class="flex flex-wrap gap-1.5 mt-1.5">${c.badge ? `<span class="chip ${c.badge === 'pengeluaran' || c.badge === 'Nonaktif' ? 'chip-rose' : 'chip-indigo'}">${esc(c.badge)}</span>` : ''}${c.meta && S.role === 'admin' ? `<span class="chip chip-slate">${esc(c.meta)}</span>` : ''}</div></div>
+    <div class="flex flex-col gap-2"><button class="ic-btn" title="Edit" onclick="DT.form('${t}',${r.id})"><i class="fa-solid fa-pen"></i></button><button class="ic-btn ic-del" title="Hapus" onclick="DT.del('${t}',${r.id})"><i class="fa-solid fa-trash"></i></button></div></div>`;
+}
+function fieldHTML(f, v, editing) {
+  if (v === undefined || v === null) v = f.def ? f.def() : '';
+  const wide = f.w || f.t === 'textarea' ? 'sm:col-span-2' : '';
+  const req = f.req ? 'required' : '';
+  const L = `<label class="lbl">${f.l}${f.req ? ' <span class="text-rose-500">*</span>' : ''}</label>`;
+  const wrap = h => `<div class="${wide}">${L}${h}</div>`;
+  switch (f.t) {
+    case 'textarea': return wrap(`<textarea name="${f.k}" rows="3" ${req} class="inp" placeholder="${esc(f.ph || '')}">${esc(v)}</textarea>`);
+    case 'select': return wrap(`<select name="${f.k}" class="inp">${f.o.map(([a, b]) => `<option value="${a}" ${a == v ? 'selected' : ''}>${b}</option>`).join('')}</select>`);
+    case 'unit':
+      if (S.role === 'peserta') return `<input type="hidden" name="${f.k}" value="${S.user.unit_id}">`;
+      if (!C.unit_usaha.length) return wrap(`<div class="text-sm text-rose-500 font-semibold">Tambahkan Unit Usaha terlebih dahulu.</div><input type="hidden" name="${f.k}" value="" required>`);
+      return wrap(`<select name="${f.k}" ${req} class="inp"><option value="">— Pilih unit —</option>${C.unit_usaha.map(u => `<option value="${u.id}" ${u.id == v || (!v && S.unit != 'all' && u.id == S.unit) ? 'selected' : ''}>${esc(u.nama)}</option>`).join('')}</select>`);
+    case 'produk': return wrap(`<select name="${f.k}" class="inp"><option value="">— Tanpa produk —</option>${scope('produk', C.produk).map(p => `<option value="${p.id}" data-h="${p.harga}" ${p.id == v ? 'selected' : ''}>${esc(p.nama)}${S.role === 'admin' ? ' (' + esc(unitName(p.unit_id)) + ')' : ''}</option>`).join('')}</select>`);
+    case 'check': return `<div class="${wide} flex items-end"><label class="flex items-center gap-3 cursor-pointer select-none p-3 rounded-2xl bg-white/70 border border-slate-200 w-full"><input type="checkbox" name="${f.k}" ${v ? 'checked' : ''} class="w-5 h-5 accent-indigo-600"><span class="text-sm font-semibold text-slate-700">${f.l}</span></label></div>`;
+    case 'password': return wrap(`<input name="${f.k}" type="password" ${editing ? '' : 'required'} minlength="6" class="inp" placeholder="${editing ? 'Kosongkan jika tidak diubah' : 'Minimal 6 karakter'}" autocomplete="new-password">`);
+    case 'image': return `<div class="${f.w ? 'sm:col-span-2' : ''}">${L}<div class="flex gap-3 items-center">
+        <div id="pv-${f.k}" class="w-16 h-16 rounded-2xl g-soft overflow-hidden shrink-0 grid place-items-center">${v ? `<img src="${esc(v)}" class="w-full h-full object-cover" alt="">` : '<i class="fa-solid fa-image text-slate-300 text-xl"></i>'}</div>
+        <div class="flex-1 min-w-0 space-y-2"><input name="${f.k}" value="${esc(v)}" ${req} class="inp" placeholder="Tempel link gambar / unggah" oninput="DT.pv('${f.k}',this.value)">
+        <label class="btn-ghost btn-sm cursor-pointer w-fit"><i class="fa-solid fa-cloud-arrow-up"></i> Unggah<input type="file" accept="image/*" class="hidden" onchange="DT.upImg(this,'${f.k}')"></label></div></div></div>`;
+    default: return wrap(`<input name="${f.k}" type="${f.t || 'text'}" value="${esc(v)}" ${req} ${f.t === 'number' ? 'step="any" min="0"' : ''} class="inp" placeholder="${esc(f.ph || '')}">`);
+  }
+}
+function collect(form, fs) {
+  const fd = new FormData(form), o = {};
+  fs.forEach(f => {
+    if (f.t === 'check') { o[f.k] = !!(form.elements[f.k] && form.elements[f.k].checked); return; }
+    let v = fd.get(f.k); if (v === null) return; v = String(v).trim();
+    if (f.t === 'password') { if (v) o[f.k] = v; return; }
+    if (['number', 'unit', 'produk'].includes(f.t)) { o[f.k] = v === '' ? null : Number(v); return; }
+    o[f.k] = v === '' ? null : v;
+  });
+  return o;
+}
+
+// ---------- Navigasi ----------
+function renderNav() {
+  const adm = S.mode === 'admin';
+  const menu = adm ? ADM.filter(m => can(m.id)) : PUB;
+  const s = cfg();
+  const logo = s.logo_url ? `<img src="${esc(s.logo_url)}" class="w-9 h-9 object-contain" alt="">` : img3d('cap', 'w-9 h-9');
+  const nb = newOrders();
+  const item = m => {
+    const act = S.route === m.id && S.mode !== 'login';
+    const badge = adm && m.id === 'pesanan' && nb ? `<span class="ml-auto text-[10px] font-extrabold bg-rose-500 text-white rounded-full px-2 py-0.5">${nb}</span>` : '';
+    return `<a href="${adm ? '#/admin/' : '#/'}${m.id}" class="nav-item ${act ? 'active' : ''}"><span class="nav-ic"><i class="fa-solid ${m.i}"></i></span><span>${m.l}</span>${badge}</a>`;
+  };
+  $('#dt-side').innerHTML = `
+    <a href="#/beranda" class="flex items-center gap-3 px-5 pt-6 pb-4 no-underline text-inherit">
+      <div class="w-12 h-12 rounded-2xl g-brand grid place-items-center shadow-lg shadow-indigo-500/30">${logo}</div>
+      <div class="min-w-0"><div class="font-extrabold leading-tight text-slate-900">Double Track</div><div class="text-xs text-slate-500 truncate">${esc(s.nama_sekolah || 'SMAN 1 Soko Tuban')}</div></div>
+    </a>
+    ${adm ? `<div class="mx-4 mb-3 p-3 rounded-2xl g-soft flex items-center gap-3">${img3d(S.role === 'admin' ? 'teacher' : 'student', 'w-10 h-10')}<div class="min-w-0"><div class="text-sm font-bold truncate">${esc(S.user.nama)}</div><div class="text-[11px] font-semibold text-indigo-500">${S.role === 'admin' ? 'Administrator' : 'Peserta • ' + esc(unitName(S.user.unit_id))}</div></div></div>`
+      : `<div class="px-4 mb-2"><div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-400 px-2">Menu</div></div>`}
+    <nav class="flex-1 overflow-y-auto no-scrollbar px-3 space-y-1">${menu.map(item).join('')}</nav>
+    <div class="p-4 space-y-2 border-t border-white/70">
+      <button class="dt-install ${S.installEvt ? '' : 'hidden'} btn-ghost btn-sm w-full justify-center" onclick="DT.install()"><i class="fa-solid fa-mobile-screen"></i> Pasang Aplikasi</button>
+      ${adm ? `<a href="#/beranda" class="btn-ghost btn-sm w-full justify-center"><i class="fa-solid fa-globe"></i> Lihat Situs</a><button onclick="DT.logout()" class="btn-ghost btn-sm w-full justify-center text-rose-600"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>`
+      : (S.role ? `<a href="#/admin/dashboard" class="btn-primary btn-sm w-full justify-center"><i class="fa-solid fa-gauge-high"></i> Ke Panel</a>` : `<a href="#/login" class="btn-primary btn-sm w-full justify-center"><i class="fa-solid fa-right-to-bracket"></i> Masuk Admin / Peserta</a>`)}
+    </div>`;
+  $('#dt-top').innerHTML = `
+    <div class="w-10 h-10 rounded-xl g-brand grid place-items-center">${s.logo_url ? `<img src="${esc(s.logo_url)}" class="w-7 h-7 object-contain" alt="">` : img3d('cap', 'w-7 h-7')}</div>
+    <div class="flex-1 min-w-0"><div class="font-extrabold text-sm leading-tight">Double Track</div><div class="text-[11px] text-slate-500 truncate">${adm ? esc(S.user.nama) : esc(s.nama_sekolah || 'SMAN 1 Soko Tuban')}</div></div>
+    ${adm ? `<button onclick="DT.logout()" class="ic-btn ic-del" title="Keluar"><i class="fa-solid fa-right-from-bracket"></i></button>`
+      : `<a href="${S.role ? '#/admin/dashboard' : '#/login'}" class="ic-btn" title="Masuk"><i class="fa-solid ${S.role ? 'fa-gauge-high' : 'fa-user-lock'}"></i></a>`}`;
+  const ids = adm ? ADM_BOTTOM : PUB_BOTTOM;
+  const inMain = ids.includes(S.route);
+  $('#dt-bottom').innerHTML = ids.map(id => { const m = menu.find(x => x.id === id); return `<a href="${adm ? '#/admin/' : '#/'}${id}" class="bn-item ${S.route === id && S.mode !== 'login' ? 'active' : ''}"><i class="fa-solid ${m.i}"></i><span>${m.l.split(' ')[0]}</span>${adm && id === 'pesanan' && nb ? `<span class="absolute -mt-9 ml-6 w-2.5 h-2.5 rounded-full bg-rose-500"></span>` : ''}</a>`; }).join('')
+    + `<button onclick="DT.sheet()" class="bn-item ${!inMain && S.mode !== 'login' ? 'active' : ''}"><i class="fa-solid fa-grip"></i><span>Lainnya</span></button>`;
+}
+
+// ---------- HALAMAN PUBLIK ----------
+const PP = {};
+PP.beranda = () => {
+  const s = cfg(), us = units(), pr = uf(C.produk);
+  const ung = (pr.filter(p => p.unggulan).length ? pr.filter(p => p.unggulan) : pr).slice(0, 6);
+  const tr = uf(C.transaksi), terjual = sum(tr.filter(t => t.jenis === 'pemasukan'), 'qty');
+  const sel = S.unit !== 'all' ? us.find(u => u.id == S.unit) : null;
+  return `
+  <section class="reveal relative overflow-hidden rounded-[2.2rem] glass p-6 md:p-10 mb-6">
+    <div class="absolute inset-0 hero-mesh"></div>
+    <div class="relative grid lg:grid-cols-2 gap-6 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 rounded-full bg-white/85 border border-indigo-100 px-3 py-1.5 text-xs font-extrabold text-indigo-600"><i class="fa-solid fa-wand-magic-sparkles"></i> Program Double Track • ${esc(s.nama_sekolah || 'SMAN 1 Soko Tuban')}</span>
+        <h1 class="mt-5 text-4xl md:text-5xl xl:text-6xl font-extrabold leading-[1.05] tracking-tight">Belajar, Berkarya,<br><span class="grad-text">Berwirausaha.</span></h1>
+        <p class="mt-4 text-slate-600 md:text-lg max-w-xl leading-relaxed">${esc(s.deskripsi_program || 'Program Double Track membekali siswa dengan keterampilan vokasi dan jiwa wirausaha.')}</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#/katalog" class="btn-primary"><i class="fa-solid fa-bag-shopping"></i> Lihat Katalog</a>
+          <a href="#/kontak" class="btn-ghost"><i class="fa-solid fa-paper-plane"></i> Pesan Sekarang</a>
+        </div>
+      </div>
+      <div class="relative h-72 md:h-[400px]">
+        <div class="absolute inset-10 rounded-full g-brand opacity-30 blur-3xl"></div>
+        <div class="absolute inset-0 grid place-items-center"><div class="float">${img3d('student', 'w-52 md:w-72 drop-shadow-2xl')}</div></div>
+        <div class="absolute left-3 top-2 float-slow">${img3d('rocket', 'w-14 md:w-20 drop-shadow-xl')}</div>
+        <div class="absolute right-6 top-0 float-delay">${img3d('bags', 'w-14 md:w-20 drop-shadow-xl')}</div>
+        <div class="absolute right-0 bottom-4 glass-strong rounded-2xl px-4 py-3 flex items-center gap-3 float-slow">${img3d('chart', 'w-9')}<div><div class="text-[11px] text-slate-500 font-semibold">Item terjual</div><div class="font-extrabold">${num(terjual)}</div></div></div>
+        <div class="absolute left-0 bottom-12 glass-strong rounded-2xl px-4 py-3 flex items-center gap-3 float-delay">${img3d('robot', 'w-9')}<div><div class="text-[11px] text-slate-500 font-semibold">Unit usaha</div><div class="font-extrabold">${us.length}</div></div></div>
+      </div>
+    </div>
+    ${unitChips()}
+  </section>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+    ${stat('school', 'Unit Usaha', us.length)}${stat('package', 'Produk & Jasa', pr.length)}${stat('handshake', 'Mitra DUDI', uf(C.mitra_dudi).length)}${stat('money', 'Omzet', rp(sum(tr.filter(t => t.jenis === 'pemasukan'))))}
+  </div>
+  ${sel ? `
+  <section class="reveal glass rounded-[2rem] overflow-hidden mb-8">
+    <div class="h-40 md:h-56 g-soft relative">${sel.cover_url ? `<img src="${esc(sel.cover_url)}" class="w-full h-full object-cover" alt="">` : `<div class="absolute inset-0 hero-mesh"></div>`}
+      <div class="absolute -bottom-10 left-6 w-24 h-24 rounded-3xl glass-strong grid place-items-center overflow-hidden">${sel.logo_url ? `<img src="${esc(sel.logo_url)}" class="w-full h-full object-cover" alt="">` : img3d('school', 'w-16')}</div></div>
+    <div class="p-6 pt-14 md:p-8 md:pt-14 grid md:grid-cols-2 gap-6">
+      <div><span class="chip chip-indigo">${esc(sel.bidang || '')}</span><h2 class="text-2xl font-extrabold mt-2">${esc(sel.nama)}</h2><p class="text-slate-600 mt-2 leading-relaxed whitespace-pre-line">${esc(sel.deskripsi || '')}</p></div>
+      <div class="g-soft rounded-3xl p-5"><div class="font-extrabold flex items-center gap-2"><i class="fa-solid fa-bullseye text-indigo-500"></i> Visi & Misi</div><p class="text-sm text-slate-600 mt-2 whitespace-pre-line">${esc(sel.visi_misi || '-')}</p></div>
+    </div>
+  </section>` : `
+  <div class="flex items-end justify-between mb-4"><div><h2 class="text-2xl font-extrabold">Unit Usaha Kami</h2><p class="text-slate-500 text-sm">Deskripsi usaha siswa Double Track</p></div></div>
+  ${us.length ? `<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-10">${us.map(u => `
+    <div class="reveal tilt glass rounded-3xl p-6 flex flex-col">
+      <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-2xl g-soft grid place-items-center overflow-hidden shrink-0">${u.logo_url ? `<img src="${esc(u.logo_url)}" class="w-full h-full object-cover" alt="">` : img3d('school', 'w-12')}</div>
+      <div class="min-w-0"><h3 class="font-extrabold text-lg truncate">${esc(u.nama)}</h3><span class="chip chip-indigo">${esc(u.bidang || '')}</span></div></div>
+      <p class="text-sm text-slate-600 mt-4 line-clamp-3 flex-1">${esc(u.deskripsi || '')}</p>
+      <button onclick="DT.setUnit('${u.id}')" class="btn-ghost btn-sm mt-5 w-fit">Selengkapnya <i class="fa-solid fa-arrow-right"></i></button>
+    </div>`).join('')}</div>` : `<div class="mb-10">${empty('Belum ada unit usaha')}</div>`}`}
+  <div class="flex items-end justify-between mb-4"><div><h2 class="text-2xl font-extrabold">Produk & Jasa Unggulan</h2><p class="text-slate-500 text-sm">Hasil karya siswa yang siap dipesan</p></div><a href="#/katalog" class="text-sm font-bold text-indigo-600 hover:underline">Lihat semua <i class="fa-solid fa-arrow-right"></i></a></div>
+  ${ung.length ? `<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5 mb-10">${ung.map(prodCard).join('')}</div>` : `<div class="mb-10">${empty('Belum ada produk')}</div>`}
+  <section class="reveal relative overflow-hidden rounded-[2rem] g-brand p-7 md:p-10 text-white">
+    <div class="absolute -right-10 -bottom-10 w-64 h-64 rounded-full bg-white/10"></div>
+    <div class="relative flex flex-col md:flex-row items-center gap-6">
+      <div class="float shrink-0">${img3d('phone', 'w-28 md:w-36 drop-shadow-2xl')}</div>
+      <div class="flex-1 text-center md:text-left"><h2 class="text-2xl md:text-3xl font-extrabold">Tertarik dengan produk kami?</h2><p class="text-white/85 mt-2">Pesan langsung melalui formulir atau WhatsApp. Dukung karya pelajar!</p></div>
+      <a href="#/kontak" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-white text-indigo-600 font-extrabold shadow-xl hover:-translate-y-0.5 transition"><i class="fa-brands fa-whatsapp text-lg"></i> Pesan Sekarang</a>
+    </div>
+  </section>`;
+};
+PP.galeri = () => {
+  const list = uf(C.galeri).filter(g => g.tipe === 'foto');
+  return head('Foto Produk & Jasa', 'Dokumentasi produk, proses produksi, dan layanan jasa siswa.', 'camera', unitChips())
+    + (list.length ? `<div class="columns-2 md:columns-3 xl:columns-4 gap-4">${list.map(g => `
+      <figure class="reveal mb-4 break-inside-avoid glass rounded-3xl overflow-hidden cursor-zoom-in group" onclick="DT.lb(${g.id})">
+        <div class="overflow-hidden g-soft"><img src="${esc(g.gambar_url)}" alt="${esc(g.judul)}" class="w-full group-hover:scale-105 transition duration-500" loading="lazy"></div>
+        <figcaption class="p-3"><div class="font-bold text-sm">${esc(g.judul || '')}</div><div class="text-[11px] text-indigo-500 font-semibold">${esc(unitName(g.unit_id))}</div></figcaption>
+      </figure>`).join('')}</div>` : empty('Belum ada foto'));
+};
+PP.poster = () => {
+  const list = uf(C.galeri).filter(g => g.tipe === 'poster');
+  return head('Poster Promosi', 'Kumpulan poster promosi unit usaha Double Track.', 'frame', unitChips())
+    + (list.length ? `<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5">${list.map(g => `
+      <div class="reveal tilt glass rounded-3xl overflow-hidden group">
+        <div class="aspect-[3/4] g-soft overflow-hidden cursor-zoom-in" onclick="DT.lb(${g.id})"><img src="${esc(g.gambar_url)}" alt="${esc(g.judul)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy"></div>
+        <div class="p-3 flex items-center gap-2"><div class="min-w-0 flex-1"><div class="font-bold text-sm truncate">${esc(g.judul || '')}</div><div class="text-[11px] text-indigo-500 font-semibold truncate">${esc(unitName(g.unit_id))}</div></div>
+        <a href="${esc(g.gambar_url)}" target="_blank" rel="noopener" download class="ic-btn" title="Unduh"><i class="fa-solid fa-download"></i></a></div>
+      </div>`).join('')}</div>` : empty('Belum ada poster'));
+};
+PP.katalog = () => {
+  const list = uf(C.produk).filter(p => S.jenis === 'all' || p.jenis === S.jenis);
+  const tabs = [['all', 'Semua'], ['produk', 'Produk'], ['jasa', 'Jasa']];
+  return head('Katalog Produk & Jasa', 'Temukan produk dan jasa karya siswa, lalu pesan dengan mudah.', 'bags', unitChips() + `
+    <div class="relative mt-4 flex flex-col sm:flex-row gap-3">
+      <div class="relative flex-1"><i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i><input oninput="DT.filterCards(this)" placeholder="Cari produk atau jasa..." class="inp" style="padding-left:2.75rem"></div>
+      <div class="grid grid-cols-3 p-1 rounded-2xl bg-slate-100/80 sm:w-72">${tabs.map(([k, l]) => `<button onclick="DT.setJenis('${k}')" class="seg ${S.jenis === k ? 'seg-on' : ''}">${l}</button>`).join('')}</div>
+    </div>`)
+    + (list.length ? `<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">${list.map(prodCard).join('')}</div>` : empty('Belum ada produk/jasa'));
+};
+PP.video = () => {
+  const list = uf(C.video).filter(v => v.tipe === S.vtab);
+  return head('Video Promosi & Profil', 'Tonton promosi produk dan profil unit usaha Double Track.', 'movie', unitChips() + `
+    <div class="relative mt-4 grid grid-cols-2 p-1 rounded-2xl bg-slate-100/80 max-w-sm">
+      <button onclick="DT.setVtab('promosi')" class="seg ${S.vtab === 'promosi' ? 'seg-on' : ''}"><i class="fa-solid fa-bullhorn"></i> Video Promosi</button>
+      <button onclick="DT.setVtab('profil')" class="seg ${S.vtab === 'profil' ? 'seg-on' : ''}"><i class="fa-solid fa-id-badge"></i> Video Profil</button></div>`)
+    + (list.length ? `<div class="grid md:grid-cols-2 gap-5">${list.map(v => { const id = ytId(v.youtube_url); return `
+      <div class="reveal glass rounded-3xl overflow-hidden">
+        <div class="aspect-video bg-slate-900/90 grid place-items-center">${id ? `<iframe src="https://www.youtube.com/embed/${id}" class="w-full h-full" title="${esc(v.judul)}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>` : `<div class="text-center text-white/80 p-6"><div class="float inline-block">${img3d('movie', 'w-20')}</div><div class="text-sm mt-2 font-semibold">Link video belum diisi</div></div>`}</div>
+        <div class="p-5"><span class="chip ${v.tipe === 'promosi' ? 'chip-rose' : 'chip-sky'}">${esc(v.tipe)}</span><h3 class="font-extrabold text-lg mt-2">${esc(v.judul)}</h3><div class="text-xs text-indigo-500 font-semibold">${esc(unitName(v.unit_id))}</div>${v.deskripsi ? `<p class="text-sm text-slate-500 mt-2">${esc(v.deskripsi)}</p>` : ''}</div>
+      </div>`; }).join('')}</div>` : empty('Belum ada video ' + S.vtab));
+};
+PP.transaksi = () => {
+  const tr = uf(C.transaksi), tin = tr.filter(t => t.jenis === 'pemasukan'), tout = tr.filter(t => t.jenis === 'pengeluaran');
+  const pin = sum(tin), pout = sum(tout);
+  const top = {}; tin.forEach(t => { if (t.produk_id) top[t.produk_id] = (top[t.produk_id] || 0) + Number(t.qty || 0); });
+  const tops = Object.entries(top).sort((a, b) => b[1] - a[1]).slice(0, 5);
+  const maxTop = Math.max(1, ...tops.map(x => x[1]));
+  return head('Transaksi Usaha', 'Rekap transparan penjualan dan biaya unit usaha Double Track.', 'money', unitChips())
+    + `<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">${stat('money', 'Total Pemasukan', rp(pin))}${stat('package', 'Total Pengeluaran', rp(pout))}${stat('chart', 'Laba Bersih', rp(pin - pout))}${stat('bags', 'Item Terjual', num(sum(tin, 'qty')))}</div>`
+    + (tr.length ? `<div class="grid lg:grid-cols-3 gap-5 mb-6">
+        <div class="reveal glass rounded-3xl p-6 lg:col-span-2"><h3 class="font-extrabold mb-4"><i class="fa-solid fa-chart-column text-indigo-500"></i> Arus Kas 6 Bulan Terakhir</h3>${chart(tr)}</div>
+        <div class="reveal glass rounded-3xl p-6"><h3 class="font-extrabold mb-4"><i class="fa-solid fa-trophy text-amber-500"></i> Produk Terlaris</h3>
+          ${tops.length ? tops.map(([id, q], i) => `<div class="mb-4"><div class="flex justify-between text-sm font-semibold"><span class="truncate">${i + 1}. ${esc(prodName(id) || 'Produk')}</span><span class="text-slate-500">${num(q)}</span></div><div class="h-2.5 rounded-full bg-slate-100 mt-1.5 overflow-hidden"><div class="h-full rounded-full g-brand" style="width:${q / maxTop * 100}%"></div></div></div>`).join('') : '<p class="text-sm text-slate-400">Belum ada penjualan produk.</p>'}
+        </div></div>
+      <div class="reveal glass rounded-3xl p-6"><h3 class="font-extrabold mb-4"><i class="fa-solid fa-receipt text-indigo-500"></i> Riwayat Transaksi Terbaru</h3>
+        <div class="overflow-x-auto"><table class="w-full text-sm min-w-[560px]"><thead><tr class="text-left text-slate-400 text-xs uppercase"><th class="py-2">Tanggal</th><th>Unit</th><th>Keterangan</th><th class="text-right">Qty</th><th class="text-right">Total</th></tr></thead><tbody>
+        ${tr.slice().sort((a, b) => String(b.tanggal).localeCompare(String(a.tanggal))).slice(0, 15).map(t => `<tr class="border-t border-slate-100"><td class="py-3">${tgl(t.tanggal)}</td><td>${esc(unitName(t.unit_id))}</td><td>${esc(t.keterangan || prodName(t.produk_id))}</td><td class="text-right">${num(t.qty)}</td><td class="text-right font-bold ${t.jenis === 'pengeluaran' ? 'text-rose-500' : 'text-emerald-600'}">${t.jenis === 'pengeluaran' ? '−' : '+'} ${rp(t.total)}</td></tr>`).join('')}
+        </tbody></table></div></div>` : empty('Belum ada transaksi'));
+};
+PP.pitching = () => {
+  const us = uf(units());
+  return head('PPT Pitching Usaha', 'Presentasi rencana dan perkembangan usaha setiap unit.', 'bulb', unitChips())
+    + (us.length ? us.map(u => `<div class="reveal glass rounded-3xl p-5 md:p-6 mb-5">
+        <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl g-soft grid place-items-center overflow-hidden">${u.logo_url ? `<img src="${esc(u.logo_url)}" class="w-full h-full object-cover" alt="">` : img3d('school', 'w-9')}</div><div><h3 class="font-extrabold text-lg">${esc(u.nama)}</h3><div class="text-xs text-slate-500">${esc(u.bidang || '')}</div></div></div>
+        ${u.ppt_url ? pptFrame(u.ppt_url) : `<div class="mt-4 rounded-2xl g-soft p-8 text-center"><div class="float inline-block">${img3d('bulb', 'w-16')}</div><p class="text-sm text-slate-500 mt-2 font-semibold">PPT pitching belum diunggah.</p></div>`}
+      </div>`).join('') : empty('Belum ada unit usaha'));
+};
+function bmcCanvas(b) {
+  return `<div class="bmc-grid">${BMC.map(([k, en, id, ic, a]) => `<div class="bmc-cell glass" style="grid-area:${a}">
+    <div class="flex items-center gap-2 mb-3"><span class="bmc-ic"><i class="fa-solid ${ic}"></i></span><div><div class="font-extrabold text-sm leading-tight">${id}</div><div class="text-[11px] text-slate-400">${en}</div></div></div>
+    <div class="text-sm text-slate-600 whitespace-pre-line leading-relaxed">${esc((b && b[k]) || '—')}</div></div>`).join('')}</div>`;
+}
+PP.bmc = () => {
+  const us = uf(units());
+  return head('Business Model Canvas', 'Peta model bisnis setiap unit usaha dalam 9 blok.', 'bulb', unitChips())
+    + (us.length ? us.map(u => { const b = C.bmc.find(x => x.unit_id == u.id); return `<section class="reveal mb-8"><div class="flex items-center gap-3 mb-3"><span class="chip chip-indigo">${esc(u.bidang || '')}</span><h3 class="font-extrabold text-xl">${esc(u.nama)}</h3></div>${b ? bmcCanvas(b) : '<div class="glass rounded-3xl p-6 text-sm text-slate-500">BMC belum diisi.</div>'}</section>`; }).join('') : empty('Belum ada BMC'));
+};
+PP.mitra = () => {
+  const list = uf(C.mitra_dudi);
+  return head('Mitra DUDI', 'Dunia Usaha & Dunia Industri yang bekerja sama dengan program Double Track.', 'handshake', unitChips())
+    + (list.length ? `<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-5">${list.map(m => { const aktif = !m.mou_selesai || m.mou_selesai >= today(); return `
+      <div class="reveal tilt glass rounded-3xl p-6">
+        <div class="flex items-center gap-4"><div class="w-16 h-16 rounded-2xl g-soft grid place-items-center overflow-hidden shrink-0">${m.logo_url ? `<img src="${esc(m.logo_url)}" class="w-full h-full object-cover" alt="">` : img3d('handshake', 'w-11')}</div>
+        <div class="min-w-0"><h3 class="font-extrabold truncate">${esc(m.nama)}</h3><div class="text-xs text-slate-500">${esc(m.bidang || '')}</div><span class="chip ${aktif ? 'chip-emerald' : 'chip-slate'} mt-1">${aktif ? 'MoU Aktif' : 'MoU Berakhir'}</span></div></div>
+        ${m.bentuk_kerjasama ? `<p class="text-sm text-slate-600 mt-4"><i class="fa-solid fa-link text-indigo-400"></i> ${esc(m.bentuk_kerjasama)}</p>` : ''}
+        <div class="mt-4 space-y-1.5 text-xs text-slate-500">
+          ${m.alamat ? `<div><i class="fa-solid fa-location-dot w-4 text-indigo-400"></i> ${esc(m.alamat)}</div>` : ''}${m.kontak ? `<div><i class="fa-solid fa-phone w-4 text-indigo-400"></i> ${esc(m.kontak)}</div>` : ''}
+          ${m.mou_mulai || m.mou_selesai ? `<div><i class="fa-solid fa-calendar w-4 text-indigo-400"></i> ${tgl(m.mou_mulai)} – ${tgl(m.mou_selesai)}</div>` : ''}
+          <div><i class="fa-solid fa-store w-4 text-indigo-400"></i> ${esc(unitName(m.unit_id))}</div>
+        </div></div>`; }).join('')}</div>` : empty('Belum ada mitra DUDI'));
+};
+PP.kontak = () => {
+  const s = cfg(), wa = normWA(s.whatsapp), map = mapSrc(s.maps_embed);
+  const soc = [['instagram', 'fa-instagram', 'Instagram', 'linear-gradient(135deg,#f58529,#dd2a7b,#8134af)'], ['tiktok', 'fa-tiktok', 'TikTok', '#111'], ['youtube', 'fa-youtube', 'YouTube', '#ff0033'], ['facebook', 'fa-facebook-f', 'Facebook', '#1877f2']].filter(x => s[x[0]]);
+  return head('Kontak & Pemesanan', 'Hubungi kami atau kirim pesanan produk/jasa secara langsung.', 'phone')
+    + `<div class="grid lg:grid-cols-5 gap-5">
+      <div class="lg:col-span-2 space-y-5">
+        <div class="reveal glass rounded-3xl p-6 space-y-4">
+          <h3 class="font-extrabold text-lg">Informasi Kontak</h3>
+          ${s.alamat ? `<div class="flex gap-3"><span class="ic-btn shrink-0"><i class="fa-solid fa-location-dot"></i></span><div class="text-sm text-slate-600">${esc(s.alamat)}</div></div>` : ''}
+          ${s.telp ? `<a href="tel:${esc(s.telp)}" class="flex gap-3 items-center no-underline text-inherit"><span class="ic-btn shrink-0"><i class="fa-solid fa-phone"></i></span><div class="text-sm text-slate-600">${esc(s.telp)}</div></a>` : ''}
+          ${s.email ? `<a href="mailto:${esc(s.email)}" class="flex gap-3 items-center no-underline text-inherit"><span class="ic-btn shrink-0"><i class="fa-solid fa-envelope"></i></span><div class="text-sm text-slate-600 break-all">${esc(s.email)}</div></a>` : ''}
+          ${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="btn-primary w-full justify-center" style="background:linear-gradient(135deg,#22c55e,#16a34a)"><i class="fa-brands fa-whatsapp text-lg"></i> Chat WhatsApp</a>` : ''}
+        </div>
+        <div class="reveal glass rounded-3xl p-6"><h3 class="font-extrabold text-lg mb-4">Media Sosial</h3>
+          ${soc.length ? `<div class="grid grid-cols-2 gap-3">${soc.map(([k, ic, l, bg]) => `<a href="${esc(s[k])}" target="_blank" rel="noopener" class="flex items-center gap-3 p-3 rounded-2xl text-white font-bold text-sm hover:-translate-y-0.5 transition no-underline" style="background:${bg}"><i class="fa-brands ${ic} text-lg"></i>${l}</a>`).join('')}</div>` : '<p class="text-sm text-slate-400">Belum ada media sosial.</p>'}
+        </div>
+        ${map ? `<div class="reveal glass rounded-3xl overflow-hidden"><iframe src="${esc(map)}" class="w-full h-64" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>` : ''}
+      </div>
+      <div class="lg:col-span-3 reveal glass rounded-3xl p-6 md:p-8">
+        <div class="flex items-center gap-4 mb-5"><div class="float">${img3d('bags', 'w-16')}</div><div><h3 class="font-extrabold text-xl">Form Pemesanan</h3><p class="text-sm text-slate-500">Pesanan tercatat otomatis dan diteruskan ke WhatsApp pengelola.</p></div></div>
+        ${orderForm(null)}
+      </div></div>`;
+};
+
+// ---------- HALAMAN LOGIN ----------
+function pageLogin() {
+  const p = S.ltab === 'peserta';
+  return `<div class="min-h-[78vh] grid place-items-center"><div class="reveal glass-strong w-full max-w-md rounded-[2rem] p-7 md:p-9 relative overflow-hidden">
+    <div class="absolute -top-16 -right-16 w-52 h-52 g-brand rounded-full opacity-20 blur-3xl"></div>
+    <div class="relative text-center"><div class="float inline-block">${img3d(p ? 'student' : 'key', 'w-24 h-24 drop-shadow-xl')}</div>
+      <h2 class="text-2xl font-extrabold mt-2">Masuk Panel</h2><p class="text-sm text-slate-500">Kelola konten Double Track ${esc(cfg().nama_sekolah || '')}</p></div>
+    <div class="relative mt-6 grid grid-cols-2 p-1 rounded-2xl bg-slate-100/80">
+      <button onclick="DT.ltab('admin')" class="seg ${!p ? 'seg-on' : ''}"><i class="fa-solid fa-user-shield"></i> Admin</button>
+      <button onclick="DT.ltab('peserta')" class="seg ${p ? 'seg-on' : ''}"><i class="fa-solid fa-user-graduate"></i> Peserta</button></div>
+    <form onsubmit="DT.login(event)" class="relative mt-5 space-y-3">
+      ${p ? `<div><label class="lbl">Username</label><div class="relative"><i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i><input name="username" required class="inp" style="padding-left:2.6rem" placeholder="username siswa" autocomplete="username"></div></div>`
+      : `<div><label class="lbl">Email Admin</label><div class="relative"><i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i><input name="email" type="email" required class="inp" style="padding-left:2.6rem" placeholder="admin@sekolah.sch.id" autocomplete="email"></div></div>`}
+      <div><label class="lbl">Password</label><div class="relative"><i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i><input id="dt-pw" name="password" type="password" required class="inp" style="padding-left:2.6rem;padding-right:2.8rem" placeholder="••••••••" autocomplete="current-password">
+        <button type="button" onclick="DT.eye()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-indigo-500"><i id="dt-eye" class="fa-solid fa-eye"></i></button></div></div>
+      <button class="btn-primary w-full justify-center py-3.5"><i class="fa-solid fa-right-to-bracket"></i> Masuk sebagai ${p ? 'Peserta' : 'Admin'}</button>
+    </form>
+    ${IS_PREVIEW ? `<div class="relative mt-5 rounded-2xl border border-dashed border-amber-300 bg-amber-50/80 p-4"><div class="text-xs font-extrabold text-amber-700 mb-2"><i class="fa-solid fa-bolt"></i> Quick Login (Mode Preview)</div>
+      <div class="grid grid-cols-2 gap-2"><button onclick="DT.quick('admin')" class="btn-ghost btn-sm justify-center"><i class="fa-solid fa-user-shield"></i> Admin</button><button onclick="DT.quick('peserta')" class="btn-ghost btn-sm justify-center"><i class="fa-solid fa-user-graduate"></i> Peserta</button></div></div>` : ''}
+    <a href="#/beranda" class="relative block text-center text-sm font-semibold text-slate-500 mt-5 hover:text-indigo-600 no-underline"><i class="fa-solid fa-arrow-left"></i> Kembali ke situs</a>
+  </div></div>`;
+}
+
+// ---------- HALAMAN ADMIN / PESERTA ----------
+function crud(t, title, sub, ic, pre = '') {
+  const rows = scope(t, C[t]);
+  return head(title, sub, ic, `<div class="relative mt-5 flex flex-col sm:flex-row gap-3">
+      <div class="relative flex-1"><i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"></i><input oninput="DT.filterCards(this)" placeholder="Cari data..." class="inp" style="padding-left:2.75rem"></div>
+      <button onclick="DT.form('${t}')" class="btn-primary justify-center"><i class="fa-solid fa-plus"></i> Tambah ${TITLE[t]}</button></div>`)
+    + pre + (rows.length ? `<div class="grid sm:grid-cols-2 xl:grid-cols-3 gap-4">${rows.map(r => dataCard(t, r)).join('')}</div>` : empty('Belum ada data', `Klik "Tambah ${TITLE[t]}" untuk menambahkan data pertama.`));
+}
+const AP = {};
+AP.dashboard = () => {
+  const pr = scope('produk', C.produk), tr = scope('transaksi', C.transaksi), ps = scope('pesanan', C.pesanan);
+  const ym = today().slice(0, 7);
+  const inM = sum(tr.filter(t => t.jenis === 'pemasukan' && String(t.tanggal).startsWith(ym)));
+  const laba = sum(tr.filter(t => t.jenis === 'pemasukan')) - sum(tr.filter(t => t.jenis === 'pengeluaran'));
+  const quick = [['produk', 'fa-box-open', 'Tambah Produk'], ['transaksi', 'fa-cash-register', 'Catat Transaksi'], ['galeri', 'fa-images', 'Unggah Foto'], ['video', 'fa-film', 'Tambah Video']];
+  return `<section class="reveal relative overflow-hidden rounded-[2rem] g-brand p-6 md:p-8 mb-6 text-white">
+      <div class="absolute -right-10 -top-10 w-60 h-60 rounded-full bg-white/10"></div>
+      <div class="relative flex items-center gap-5"><div class="flex-1"><div class="text-white/80 text-sm font-semibold">${S.role === 'admin' ? 'Administrator' : 'Peserta • ' + esc(unitName(S.user.unit_id))}</div>
+        <h1 class="text-2xl md:text-3xl font-extrabold mt-1">Halo, ${esc(S.user.nama)}! 👋</h1><p class="text-white/85 mt-1 text-sm md:text-base">Pantau perkembangan usaha Double Track hari ini.</p></div>
+        <div class="float shrink-0">${img3d(S.role === 'admin' ? 'teacher' : 'student', 'w-24 md:w-32 drop-shadow-2xl')}</div></div></section>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">${stat('package', 'Produk & Jasa', pr.length)}${stat('bell', 'Pesanan Baru', newOrders())}${stat('money', 'Pemasukan Bulan Ini', rp(inM))}${stat('chart', 'Laba Bersih', rp(laba))}</div>
+    <div class="grid lg:grid-cols-3 gap-5 mb-6">
+      <div class="reveal glass rounded-3xl p-6 lg:col-span-2"><h3 class="font-extrabold mb-4"><i class="fa-solid fa-chart-column text-indigo-500"></i> Arus Kas 6 Bulan</h3>${chart(tr)}</div>
+      <div class="reveal glass rounded-3xl p-6"><div class="flex items-center justify-between mb-4"><h3 class="font-extrabold"><i class="fa-solid fa-bell-concierge text-rose-500"></i> Pesanan Terbaru</h3><a href="#/admin/pesanan" class="text-xs font-bold text-indigo-600">Semua</a></div>
+        ${ps.length ? ps.slice(0, 5).map(o => `<div class="flex items-center gap-3 py-2.5 border-b border-slate-100 last:border-0"><div class="w-10 h-10 rounded-xl g-soft grid place-items-center"><i class="fa-solid fa-user text-indigo-500"></i></div><div class="min-w-0 flex-1"><div class="font-bold text-sm truncate">${esc(o.nama)}</div><div class="text-xs text-slate-500 truncate">${esc(prodName(o.produk_id) || '-')} × ${o.qty}</div></div><span class="chip ${STATUS[o.status]?.[1] || 'chip-slate'}">${STATUS[o.status]?.[0] || o.status}</span></div>`).join('') : '<p class="text-sm text-slate-400">Belum ada pesanan.</p>'}
+      </div></div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">${quick.map(([id, ic, l]) => `<button onclick="location.hash='#/admin/${id}';setTimeout(()=>DT.form('${id}'),80)" class="reveal tilt glass rounded-3xl p-5 text-left cursor-pointer"><span class="ic-btn"><i class="fa-solid ${ic}"></i></span><div class="font-bold text-sm mt-3">${l}</div></button>`).join('')}</div>`;
+};
+AP.unit_usaha = () => crud('unit_usaha', 'Unit Usaha', 'Kelola unit usaha / bidang keterampilan Double Track beserta deskripsinya.', 'school');
+AP.produk = () => crud('produk', 'Katalog Produk & Jasa', 'Tambah, ubah, dan hapus produk atau jasa yang dijual.', 'bags');
+AP.galeri = () => crud('galeri', 'Foto Produk & Poster', 'Kelola foto produk/jasa dan poster promosi.', 'camera');
+AP.video = () => crud('video', 'Video Promosi & Profil', 'Tempel link YouTube untuk video promosi dan profil.', 'movie');
+AP.mitra_dudi = () => crud('mitra_dudi', 'Mitra DUDI', 'Data mitra Dunia Usaha & Dunia Industri beserta MoU.', 'handshake');
+AP.peserta = () => crud('peserta', 'Akun Peserta', 'Buat akun login siswa untuk mengelola unit usahanya.', 'student');
+AP.transaksi = () => {
+  const tr = scope('transaksi', C.transaksi), pin = sum(tr.filter(t => t.jenis === 'pemasukan')), pout = sum(tr.filter(t => t.jenis === 'pengeluaran'));
+  return crud('transaksi', 'Transaksi', 'Catat pemasukan penjualan dan pengeluaran biaya usaha.', 'money',
+    `<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">${stat('money', 'Pemasukan', rp(pin))}${stat('package', 'Pengeluaran', rp(pout))}${stat('chart', 'Laba Bersih', rp(pin - pout))}</div>`);
+};
+AP.pesanan = () => {
+  const all = scope('pesanan', C.pesanan), rows = S.ostat === 'all' ? all : all.filter(o => o.status === S.ostat);
+  const tabs = [['all', 'Semua'], ...Object.entries(STATUS).map(([k, v]) => [k, v[0]])];
+  return head('Pesanan Masuk', 'Pesanan dari pengunjung melalui form pemesanan.', 'bell', `<div class="relative mt-5 flex gap-2 overflow-x-auto no-scrollbar">${tabs.map(([k, l]) => `<button onclick="DT.ostat('${k}')" class="uchip ${S.ostat === k ? 'uchip-on' : ''}">${l} <span class="opacity-70">(${k === 'all' ? all.length : all.filter(o => o.status === k).length})</span></button>`).join('')}</div>`)
+    + (rows.length ? `<div class="grid md:grid-cols-2 gap-4">${rows.map(o => { const p = C.produk.find(x => x.id == o.produk_id); const wa = normWA(o.no_wa); return `
+      <div class="reveal glass rounded-3xl p-5">
+        <div class="flex items-start gap-3"><div class="w-12 h-12 rounded-2xl g-soft grid place-items-center shrink-0"><i class="fa-solid fa-receipt text-indigo-500 text-lg"></i></div>
+          <div class="min-w-0 flex-1"><div class="flex items-center gap-2 flex-wrap"><h4 class="font-extrabold">${esc(o.nama)}</h4><span class="chip ${STATUS[o.status]?.[1] || 'chip-slate'}">${STATUS[o.status]?.[0] || esc(o.status)}</span></div>
+          <div class="text-xs text-slate-500">#${o.id} • ${tgl(o.created_at)}${S.role === 'admin' ? ' • ' + esc(unitName(o.unit_id)) : ''}</div></div></div>
+        <div class="mt-4 g-soft rounded-2xl p-4 text-sm space-y-1">
+          <div class="flex justify-between"><span class="text-slate-500">Produk</span><span class="font-bold text-right">${esc(p ? p.nama : '-')}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Jumlah</span><span class="font-bold">${o.qty}</span></div>
+          <div class="flex justify-between"><span class="text-slate-500">Estimasi</span><span class="font-extrabold grad-text">${rp((p ? p.harga : 0) * o.qty)}</span></div>
+          ${o.alamat ? `<div class="pt-1 text-slate-600"><i class="fa-solid fa-location-dot text-indigo-400"></i> ${esc(o.alamat)}</div>` : ''}${o.catatan ? `<div class="text-slate-600"><i class="fa-solid fa-note-sticky text-indigo-400"></i> ${esc(o.catatan)}</div>` : ''}
+        </div>
+        <div class="mt-4 flex flex-wrap gap-2 items-center">
+          <select class="inp" style="width:auto;padding:8px 12px" onchange="DT.setStatus(${o.id},this.value)">${Object.entries(STATUS).map(([k, v]) => `<option value="${k}" ${o.status === k ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>
+          ${wa ? `<a href="https://wa.me/${wa}" target="_blank" rel="noopener" class="ic-btn" style="background:#dcfce7;color:#16a34a" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>` : ''}
+          ${p && o.status !== 'selesai' ? `<button onclick="DT.toTrans(${o.id})" class="btn-ghost btn-sm"><i class="fa-solid fa-cash-register"></i> Jadikan Transaksi</button>` : ''}
+          <button onclick="DT.del('pesanan',${o.id})" class="ic-btn ic-del ml-auto" title="Hapus"><i class="fa-solid fa-trash"></i></button>
+        </div></div>`; }).join('')}</div>` : empty('Belum ada pesanan', 'Pesanan dari form publik akan muncul di sini.'));
+};
+AP.pitching = () => {
+  const us = scope('unit_usaha', C.unit_usaha);
+  return head('PPT Pitching Usaha', 'Tempel link Google Slides / Canva / PDF publik. Pastikan aksesnya "Siapa saja yang memiliki link".', 'bulb')
+    + (us.length ? us.map(u => `<div class="reveal glass rounded-3xl p-5 md:p-6 mb-5">
+      <div class="flex flex-col md:flex-row gap-3 md:items-end"><div class="flex-1"><label class="lbl">${esc(u.nama)} — Link PPT</label><input id="ppt-${u.id}" class="inp" value="${esc(u.ppt_url || '')}" placeholder="https://docs.google.com/presentation/d/.../edit"></div>
+      <button class="btn-primary justify-center" onclick="DT.savePPT(${u.id})"><i class="fa-solid fa-floppy-disk"></i> Simpan</button></div>
+      ${u.ppt_url ? pptFrame(u.ppt_url) : '<p class="text-sm text-slate-400 mt-3">Belum ada PPT untuk unit ini.</p>'}</div>`).join('') : empty('Belum ada unit usaha', 'Tambahkan unit usaha terlebih dahulu.'));
+};
+AP.bmc = () => {
+  const us = scope('unit_usaha', C.unit_usaha);
+  if (!us.length) return head('Business Model Canvas', 'Isi 9 blok model bisnis unit usaha.', 'bulb') + empty('Belum ada unit usaha', 'Tambahkan unit usaha terlebih dahulu.');
+  if (!us.find(u => u.id == S.bmcUnit)) S.bmcUnit = us[0].id;
+  const b = C.bmc.find(x => x.unit_id == S.bmcUnit) || {};
+  return head('Business Model Canvas', 'Isi 9 blok model bisnis unit usaha.', 'bulb', us.length > 1 ? `<div class="relative mt-5 max-w-sm"><label class="lbl">Pilih Unit Usaha</label><select class="inp" onchange="DT.bmcUnit(this.value)">${us.map(u => `<option value="${u.id}" ${u.id == S.bmcUnit ? 'selected' : ''}>${esc(u.nama)}</option>`).join('')}</select></div>` : '')
+    + `<form onsubmit="DT.saveBMC(event,${b.id || 'null'})" class="reveal"><div class="bmc-grid">${BMC.map(([k, en, id, ic, a]) => `<div class="bmc-cell glass" style="grid-area:${a}">
+      <div class="flex items-center gap-2 mb-2"><span class="bmc-ic"><i class="fa-solid ${ic}"></i></span><div><div class="font-extrabold text-sm leading-tight">${id}</div><div class="text-[11px] text-slate-400">${en}</div></div></div>
+      <textarea name="${k}" rows="5" class="inp text-sm" placeholder="Tulis poin-poin...">${esc(b[k] || '')}</textarea></div>`).join('')}</div>
+      <div class="mt-5 flex justify-end"><button class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan BMC</button></div></form>`;
+};
+AP.pengaturan = () => {
+  const s = cfg();
+  return head('Pengaturan Sekolah', 'Identitas sekolah, kontak, WhatsApp pemesanan, dan media sosial.', 'gear')
+    + `<form onsubmit="DT.saveSet(event)" class="reveal glass rounded-3xl p-6 md:p-8"><div class="grid sm:grid-cols-2 gap-4">${F.pengaturan.map(f => fieldHTML(f, s[f.k], true)).join('')}</div>
+      <div class="mt-6 flex justify-end"><button class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan</button></div></form>`;
+};
+
+// ---------- Router & render ----------
+function router() {
+  const h = (location.hash || '#/beranda').replace(/^#\/?/, '');
+  const [a, b] = h.split('/');
+  if (a === 'admin') {
+    if (!S.role) { location.hash = '#/login'; return; }
+    S.mode = 'admin'; S.route = can(b) ? b : 'dashboard';
+  } else if (a === 'login') {
+    if (S.role) { location.hash = '#/admin/dashboard'; return; }
+    S.mode = 'login'; S.route = 'login';
+  } else { S.mode = 'public'; S.route = PUB.some(m => m.id === a) ? a : 'beranda'; }
+  $('#dt-main').scrollTop = 0;
+  render();
+}
+function render() {
+  renderNav();
+  let html = '';
+  try {
+    html = S.mode === 'admin' ? (AP[S.route] || AP.dashboard)() : S.mode === 'login' ? pageLogin() : (PP[S.route] || PP.beranda)();
+  } catch (e) { console.error(e); html = empty('Terjadi kesalahan', esc(errMsg(e))); }
+  $('#dt-page').innerHTML = html + `<footer class="text-center text-xs text-slate-400 mt-10">© ${new Date().getFullYear()} Double Track ${esc(cfg().nama_sekolah || 'SMAN 1 Soko Tuban')} • Belajar, Berkarya, Berwirausaha</footer>`;
+  afterRender();
+}
+let io = null;
+function afterRender() {
+  if (!io) io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } }), { threshold: 0.06 });
+  document.querySelectorAll('#dt-root .reveal:not(.show)').forEach((el, i) => { el.style.transitionDelay = Math.min(i * 40, 300) + 'ms'; io.observe(el); });
+  setTimeout(() => document.querySelectorAll('#dt-root .reveal:not(.show)').forEach(el => el.classList.add('show')), 1500);
+  if (window.matchMedia('(hover:hover)').matches) document.querySelectorAll('#dt-root .tilt').forEach(el => {
+    if (el._t) return; el._t = 1;
+    el.addEventListener('mousemove', e => { const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; el.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg) translateY(-4px)`; });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+}
+
+// ---------- Aksi global ----------
+window.DT = {
+  close() { $('#dt-modal').innerHTML = ''; },
+  async yes() { const f = S._yes; S._yes = null; DT.close(); if (f) await f(); },
+  setUnit(id) { S.unit = id; render(); },
+  setJenis(j) { S.jenis = j; render(); },
+  setVtab(v) { S.vtab = v; render(); },
+  ostat(s) { S.ostat = s; render(); },
+  ltab(t) { S.ltab = t; render(); },
+  bmcUnit(id) { S.bmcUnit = Number(id); render(); },
+  eye() { const p = $('#dt-pw'), i = $('#dt-eye'); if (!p) return; p.type = p.type === 'password' ? 'text' : 'password'; i.className = 'fa-solid ' + (p.type === 'password' ? 'fa-eye' : 'fa-eye-slash'); },
+  filterCards(inp) { const v = inp.value.toLowerCase().trim(); document.querySelectorAll('#dt-page [data-s]').forEach(el => { el.style.display = el.dataset.s.includes(v) ? '' : 'none'; }); },
+  sheet() {
+    const adm = S.mode === 'admin', menu = adm ? ADM.filter(m => can(m.id)) : PUB;
+    modal(`<div class="w-12 h-1.5 rounded-full bg-slate-300 mx-auto mb-5 sm:hidden"></div>
+      <div class="flex items-center justify-between mb-4"><h3 class="font-extrabold text-lg">Semua Menu</h3><button class="x-btn" onclick="DT.close()"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="grid grid-cols-3 gap-3">${menu.map(m => `<a href="${adm ? '#/admin/' : '#/'}${m.id}" onclick="DT.close()" class="flex flex-col items-center gap-2 p-3 rounded-2xl ${S.route === m.id ? 'g-brand text-white' : 'bg-white/80 text-slate-700'} border border-white text-center no-underline"><i class="fa-solid ${m.i} text-xl ${S.route === m.id ? '' : 'text-indigo-500'}"></i><span class="text-[11px] font-bold leading-tight">${m.l}</span></a>`).join('')}</div>
+      <div class="mt-4 grid gap-2">
+        <button class="dt-install ${S.installEvt ? '' : 'hidden'} btn-ghost w-full justify-center" onclick="DT.install()"><i class="fa-solid fa-mobile-screen"></i> Pasang Aplikasi</button>
+        ${adm ? `<a href="#/beranda" onclick="DT.close()" class="btn-ghost w-full justify-center"><i class="fa-solid fa-globe"></i> Lihat Situs</a><button onclick="DT.close();DT.logout()" class="btn-ghost w-full justify-center text-rose-600"><i class="fa-solid fa-right-from-bracket"></i> Keluar</button>`
+        : `<a href="${S.role ? '#/admin/dashboard' : '#/login'}" onclick="DT.close()" class="btn-primary w-full justify-center"><i class="fa-solid ${S.role ? 'fa-gauge-high' : 'fa-right-to-bracket'}"></i> ${S.role ? 'Ke Panel' : 'Masuk Admin / Peserta'}</a>`}
+      </div>`, 'max-w-lg');
+  },
+  lb(id) {
+    const g = C.galeri.find(x => x.id == id); if (!g) return;
+    modal(`<div class="flex items-center gap-3 mb-4"><div class="min-w-0 flex-1"><h3 class="font-extrabold truncate">${esc(g.judul || '')}</h3><div class="text-xs text-indigo-500 font-semibold">${esc(unitName(g.unit_id))}</div></div>
+      <a href="${esc(g.gambar_url)}" target="_blank" rel="noopener" download class="ic-btn" title="Unduh"><i class="fa-solid fa-download"></i></a><button class="x-btn" onclick="DT.close()"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="rounded-2xl overflow-hidden g-soft"><img src="${esc(g.gambar_url)}" alt="" class="w-full max-h-[70vh] object-contain"></div>
+      ${g.keterangan ? `<p class="text-sm text-slate-600 mt-4">${esc(g.keterangan)}</p>` : ''}`, 'max-w-3xl');
+  },
+  order(pid) {
+    modal(`<div class="flex items-center gap-3 mb-5"><div class="float">${img3d('bags', 'w-14')}</div><div class="flex-1"><h3 class="text-xl font-extrabold">Form Pemesanan</h3><p class="text-sm text-slate-500">Pesanan dikirim ke pengelola & WhatsApp.</p></div><button class="x-btn" onclick="DT.close()"><i class="fa-solid fa-xmark"></i></button></div>${orderForm(pid)}`, 'max-w-xl');
+  },
+  async submitOrder(e) {
+    e.preventDefault(); const form = e.target, f = new FormData(form);
+    const p = C.produk.find(x => x.id == f.get('produk_id')); if (!p) return toast('Pilih produk terlebih dahulu', 'err');
+    const row = { unit_id: p.unit_id, produk_id: p.id, nama: String(f.get('nama')).trim(), no_wa: String(f.get('no_wa')).trim(), alamat: String(f.get('alamat') || '').trim() || null, qty: Math.max(1, parseInt(f.get('qty')) || 1), catatan: String(f.get('catatan') || '').trim() || null, status: 'baru' };
+    busy(form, true);
+    try {
+      await API.order(row);
+      if (S.role) await reload('pesanan');
+      form.reset(); DT.close();
+      modal(`<div class="text-center py-4"><div class="float inline-block">${img3d('party', 'w-24')}</div><h3 class="text-2xl font-extrabold mt-3">Pesanan Terkirim!</h3><p class="text-slate-500 mt-2">Terima kasih, ${esc(row.nama)}. Pengelola akan segera menghubungi Anda.</p><button class="btn-primary mt-6" onclick="DT.close()">Oke, mantap!</button></div>`, 'max-w-sm');
+      const wa = normWA(cfg().whatsapp);
+      if (wa) {
+        const msg = `Halo Double Track ${cfg().nama_sekolah || ''}, saya ingin memesan:\n\n• Produk: ${p.nama}\n• Unit: ${unitName(p.unit_id)}\n• Jumlah: ${row.qty} ${p.satuan || ''}\n• Estimasi: ${rp(p.harga * row.qty)}\n\nNama: ${row.nama}\nNo. WA: ${row.no_wa}\nAlamat: ${row.alamat || '-'}\nCatatan: ${row.catatan || '-'}`;
+        window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank');
+      }
+    } catch (err) { toast(errMsg(err), 'err'); } finally { busy(form, false); }
+  },
+  async login(e) {
+    e.preventDefault(); const form = e.target, f = new FormData(form); busy(form, true);
+    try {
+      if (S.ltab === 'peserta') await API.loginPeserta(f.get('username'), f.get('password'));
+      else await API.loginAdmin(f.get('email'), f.get('password'));
+      await loadPrivate(); toast('Selamat datang, ' + S.user.nama); location.hash = '#/admin/dashboard';
+    } catch (err) { toast(errMsg(err), 'err'); busy(form, false); }
+  },
+  async quick(role) {
+    if (!IS_PREVIEW) return;
+    try { if (role === 'admin') await API.loginAdmin('admin@preview.local', 'preview'); else await API.loginPeserta('siswa', 'siswa123'); await loadPrivate(); toast('Masuk sebagai ' + S.user.nama); location.hash = '#/admin/dashboard'; } catch (err) { toast(errMsg(err), 'err'); }
+  },
+  async logout() { await API.logout(); toast('Anda telah keluar'); location.hash = '#/beranda'; },
+  form(t, id) {
+    if (!F[t]) return;
+    const r = id ? (C[t].find(x => x.id == id) || {}) : {};
+    modal(`<form onsubmit="DT.save(event,'${t}',${id || 'null'})">
+      <div class="flex items-center gap-3 mb-5"><div class="w-11 h-11 rounded-2xl g-brand grid place-items-center text-white shrink-0"><i class="fa-solid ${id ? 'fa-pen' : 'fa-plus'}"></i></div><div class="flex-1"><h3 class="text-xl font-extrabold">${id ? 'Edit' : 'Tambah'} ${TITLE[t]}</h3><p class="text-xs text-slate-500">Kolom bertanda * wajib diisi.</p></div><button type="button" class="x-btn" onclick="DT.close()"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="grid sm:grid-cols-2 gap-4">${F[t].map(f => fieldHTML(f, t === 'peserta' && f.k === 'password_hash' ? '' : r[f.k], !!id)).join('')}</div>
+      <div class="mt-6 flex gap-3 justify-end"><button type="button" class="btn-ghost" onclick="DT.close()">Batal</button><button class="btn-primary"><i class="fa-solid fa-floppy-disk"></i> Simpan</button></div></form>`);
+    if (t === 'transaksi') {
+      const fm = $('#dt-modal form'), sel = fm.elements.produk_id;
+      sel.addEventListener('change', () => { const o = sel.selectedOptions[0]; if (o && o.dataset.h && !fm.elements.harga_satuan.value) fm.elements.harga_satuan.value = o.dataset.h; if (o && o.value && !fm.elements.keterangan.value) fm.elements.keterangan.value = (fm.elements.jenis.value === 'pemasukan' ? 'Penjualan ' : 'Biaya ') + o.textContent.replace(/\s*\(.*\)$/, ''); });
+    }
+  },
+  async save(e, t, id) {
+    e.preventDefault(); const form = e.target;
+    const row = collect(form, F[t]); if (id) row.id = id;
+    if (t === 'transaksi') { row.total = Number(row.qty || 0) * Number(row.harga_satuan || 0); row.dicatat_oleh = S.user.nama; }
+    if (S.role === 'peserta' && F[t].some(f => f.k === 'unit_id')) row.unit_id = S.user.unit_id;
+    if (F[t].some(f => f.t === 'unit') && !row.unit_id) return toast('Pilih unit usaha', 'err');
+    busy(form, true);
+    try { await API.save(t, row); await reload(t); DT.close(); toast('Data berhasil disimpan'); render(); }
+    catch (err) { handleErr(err); busy(form, false); }
+  },
+  del(t, id) {
+    ask('Data yang dihapus tidak dapat dikembalikan.', async () => {
+      try { await API.del(t, id); await reload(t); toast('Data dihapus'); render(); } catch (err) { handleErr(err); }
+    });
+  },
+  pv(k, url) { const el = document.getElementById('pv-' + k); if (el) el.innerHTML = url ? `<img src="${esc(url)}" class="w-full h-full object-cover" alt="">` : '<i class="fa-solid fa-image text-slate-300 text-xl"></i>'; },
+  async upImg(inp, k) {
+    const file = inp.files && inp.files[0]; if (!file) return;
+    const el = document.getElementById('pv-' + k); if (el) el.innerHTML = '<i class="fa-solid fa-circle-notch spin text-indigo-500 text-xl"></i>';
+    try { const url = await API.upload(file); inp.closest('form').elements[k].value = url; DT.pv(k, url); toast('Gambar berhasil diunggah'); }
+    catch (err) { DT.pv(k, inp.closest('form').elements[k].value); toast('Unggah gagal: ' + errMsg(err), 'err'); }
+    inp.value = '';
+  },
+  async setStatus(id, status) {
+    try { await API.save('pesanan', { id, status }); await reload('pesanan'); toast('Status diperbarui'); render(); } catch (err) { handleErr(err); }
+  },
+  toTrans(id) {
+    const o = C.pesanan.find(x => x.id == id), p = o && C.produk.find(x => x.id == o.produk_id); if (!o || !p) return;
+    ask(`Catat pesanan #${o.id} sebagai pemasukan ${rp(p.harga * o.qty)} dan tandai selesai?`, async () => {
+      try {
+        await API.save('transaksi', { unit_id: o.unit_id, produk_id: p.id, tanggal: today(), jenis: 'pemasukan', keterangan: `Pesanan #${o.id} - ${o.nama}`, qty: o.qty, harga_satuan: Number(p.harga), total: Number(p.harga) * o.qty, dicatat_oleh: S.user.nama });
+        await API.save('pesanan', { id: o.id, status: 'selesai' });
+        await Promise.all([reload('transaksi'), reload('pesanan')]); toast('Transaksi tercatat'); render();
+      } catch (err) { handleErr(err); }
+    });
+  },
+  async savePPT(id) {
+    const v = ($('#ppt-' + id).value || '').trim() || null;
+    try { await API.save('unit_usaha', { id, ppt_url: v }); await reload('unit_usaha'); toast('PPT tersimpan'); render(); } catch (err) { handleErr(err); }
+  },
+  async saveBMC(e, id) {
+    e.preventDefault(); const form = e.target, fd = new FormData(form), row = { unit_id: Number(S.bmcUnit) };
+    BMC.forEach(([k]) => { row[k] = String(fd.get(k) || '').trim() || null; }); if (id) row.id = id;
+    busy(form, true);
+    try { await API.save('bmc', row); await reload('bmc'); toast('BMC tersimpan'); render(); } catch (err) { handleErr(err); busy(form, false); }
+  },
+  async saveSet(e) {
+    e.preventDefault(); const form = e.target, row = collect(form, F.pengaturan); row.id = 1;
+    busy(form, true);
+    try { await API.save('pengaturan', row); await reload('pengaturan'); toast('Pengaturan tersimpan'); render(); } catch (err) { handleErr(err); busy(form, false); }
+  },
+  async install() { if (!S.installEvt) return; S.installEvt.prompt(); try { await S.installEvt.userChoice; } catch (e) { } S.installEvt = null; document.querySelectorAll('.dt-install').forEach(b => b.classList.add('hidden')); },
+};
+
+// ---------- PWA: Service Worker dinamis via Blob ----------
+function setupPWA() {
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; document.querySelectorAll('.dt-install').forEach(b => b.classList.remove('hidden')); });
+  if (!('serviceWorker' in navigator)) return;
+  const code = `const CACHE='dt-sman1soko-v1';
+self.addEventListener('install',e=>self.skipWaiting());
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||!r.url.startsWith('http')||r.url.includes('/auth/')||r.url.includes('/rest/'))return;
+e.respondWith(fetch(r).then(res=>{const c=res.clone();caches.open(CACHE).then(x=>x.put(r,c)).catch(()=>{});return res;}).catch(()=>caches.match(r)));});`;
+  try {
+    const url = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    navigator.serviceWorker.register(url).catch(err => console.info('Service Worker (Blob) tidak didukung browser ini:', err.message));
+  } catch (err) { console.info('Service Worker tidak aktif:', err.message); }
+}
+
+// ---------- Inisialisasi ----------
+async function init() {
+  if (IS_PREVIEW) {
+    $('#dt-preview').innerHTML = `<div class="preview-pill"><span class="pulse-dot"></span> Mode Preview Aktif • data contoh</div>`;
+  } else {
+    try {
+      const { createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+      sb = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'dt-sman1soko-auth' } });
+      sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT' && S.role === 'admin') { S.role = null; S.user = null; if (S.mode === 'admin') location.hash = '#/beranda'; } });
+    } catch (e) { toast('Gagal memuat Supabase: ' + errMsg(e), 'err'); }
+  }
+  await API.restore();
+  await loadPublic();
+  await loadPrivate();
+  window.addEventListener('hashchange', router);
+  router();
+  setupPWA();
+}
+init();
+</script>
+</body>
+</html>
